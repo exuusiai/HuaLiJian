@@ -1,0 +1,46 @@
+# Rebuilt by npm ci / npm run build
+node_modules/
+/dist/
+/src/web/modules/
+/components/citrus-atelier-walk/preact.js
+/coverage/
+**/results/
+**/test-results/
+**/playwright-report/
+*.log
+*.tsbuildinfo
+
+# Machine-local configuration and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.local
+*.secret
+*.sqlite*
+*.db
+.little-museum/
+auth.json
+storageState.json
+playwright/.auth/
+
+# Temporary files and design exports
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.tmp
+*.bak
+*.zip
+*.tgz
+*.tar.gz
+*.mov
+*.mp4
+*.webm

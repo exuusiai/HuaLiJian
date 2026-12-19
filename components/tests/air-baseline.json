@@ -1,0 +1,9 @@
+{
+  "intro": "<section id=\"intro\" aria-label=\"开始绘画\">\n <h1>用手指在空中画画</h1>\n <div class=\"start\">\n  <button class=\"primary\" id=\"start\"><svg><use href=\"#i-camera\"/></svg>开启摄像头</button>\n  <button class=\"alternate\" id=\"manual\"><svg><use href=\"#i-mouse\"/></svg><span>鼠标绘画</span></button>\n </div>\n</section>",
+  "defaults": "const swatches=[['橘子橙','#ff782f'],['珊瑚红','#ff525e'],['柠檬黄','#ffda45'],['青草绿','#80dc56'],['天空蓝','#48cff4'],['海洋蓝','#4f86ff'],['葡萄紫','#a285ff'],['樱花粉','#ff91c6'],['白色','#ffffff']]\nlet W=0,H=0,ratio=1,tool='pen',color=swatches[0][1],custom=false",
+  "files": {
+    "mark.svg": "dae21f0c8bfb8ab4f0a8c63e3976bcab5505ed7b1294fd64388b46fa15962cde",
+    "gesture.js": "11936b4d80591ac8b7d1ab70939efcea304696bf9f5199de1f1ed410e202e392",
+    "hand-worker.js": "bbab3aade565753fd573a9924bfa8100d102a05723badd80b43eee90fea3ef11"
+  }
+}

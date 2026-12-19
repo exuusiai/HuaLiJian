@@ -1,0 +1,573 @@
+@font-face{font-family:Shan;src:url(assets/title.woff2) format("woff2");font-display:swap}
+/* 与卧室共用的一套纸张、颜料和标题字。保留正文和数字的清晰度。 */
+:root{
+ --pine:#245f5b;--brick:#ac4432;--pencil:#503827;--sky:#345d72;--sun:#e6a736;--white:#fffdf6;
+ --sheet:#fffcf2f5;--edge-stroke:#96734738;--paper-shadow:0 2px 0 #64342014,0 5px 13px #6946290c;
+ --hand:Shan,"Kaiti SC",KaiTi,serif;
+ --dab:polygon(3% 11%,24% 6%,42% 7%,48% 4%,79% 5%,94% 7%,98% 11%,97% 17%,100% 26%,98% 37%,99% 53%,97% 62%,99% 72%,97% 83%,98% 88%,89% 94%,77% 93%,52% 96%,25% 94%,6% 92%,2% 87%,3% 79%,0 72%,2% 57%,1% 48%,3% 37%,1% 29%,3% 25%,2% 18%);
+}
+.brush-defs{pointer-events:none;position:absolute;left:0;top:0}
+#paper-stock{position:fixed;inset:0;pointer-events:none;z-index:-1;background:#faf9f6;opacity:.95}
+body[data-page=home] #paper-stock{display:none}
+html:not([data-room]){background-color:#faf9f6;color:var(--pencil)}
+body[data-page]:not([data-page=home]){
+ --head:clamp(68px,10.5dvh,104px);--space:clamp(26px,4.5vw,96px);
+ --elev:var(--paper-shadow);--accent:var(--pine);--emphasis:var(--brick);--muted:#665441;
+ --text:var(--pencil);--surface:#fffcf3;--line:var(--edge-stroke);
+ background:transparent;color:var(--pencil);isolation:isolate
+}
+body[data-page]:not([data-page=home]) #top{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 var(--space);gap:1em;border:none;background:transparent;color:var(--pencil)
+}
+#top .module-heading{display:flex;align-items:center;gap:clamp(6px,.9vw,14px);flex:none}
+#top .module-home{padding:0;margin:0;min-height:44px;transition:transform .24s}
+#top .module-home:hover{background:transparent;transform:rotate(-5deg) scale(1.08)}
+.museum-roof{width:clamp(58px,min(6.6vw,10.6dvh),98px);display:block;overflow:visible}
+body[data-page] #top h1.brush-title{
+ display:flex;position:relative;gap:0;font:400 clamp(29px,min(3.15vw,5.5dvh),52px)/1.15 var(--hand);
+ align-items:center;letter-spacing:0;transform:rotate(-1.5deg);white-space:nowrap
+}
+#top .module-heading h1:before{display:none}
+.brush-title span{color:var(--c);display:inline-block;transform:rotate(-3deg)}
+.brush-title span:nth-child(even){transform:rotate(3deg) translateY(-.025em)}
+.brush-title:after,.series h2:after,[data-room=air] #intro h1:after{
+ content:"";position:absolute;left:4%;right:4%;top:103%;height:.115em;min-height:3px;
+ background:var(--sun);filter:url(#dry-brush);
+ clip-path:polygon(0 45%,13% 25%,54% 5%,92% 15%,100% 34%,97% 48%,66% 78%,22% 89%,3% 100%)
+}
+body[data-page] .module-button,body[data-page] .back{
+ --bar-ink:var(--pine);color:var(--bar-ink);font:400 clamp(19px,1.73vw,28px)/1 var(--hand);
+ padding:.38em .55em;gap:.28em;letter-spacing:0;min-height:44px
+}
+body[data-page] :is(.module-button,.back) .icon{height:.95em;width:.95em}
+body[data-page] .module-button:hover,body[data-page] .back:hover{background:#2e6c5811}
+body[data-page] .module-button.accent{--paint:var(--brick);padding:.5em .98em}
+body[data-page] .mini-faces .portrait{width:1.55em;height:1.55em;mix-blend-mode:multiply;border:0}
+body[data-page] .mini-faces .portrait+.portrait{margin-left:-.12em}
+body[data-page] .primary,body[data-page] .module-button.accent{
+ background:transparent;isolation:isolate;position:relative;color:var(--white);
+ box-shadow:none;border:0;font-family:var(--hand);letter-spacing:.015em;font-weight:400
+}
+body[data-page] .primary:before,body[data-page] .module-button.accent:before,
+body[data-page] .act-verb:before{
+ content:"";position:absolute;inset:-.09em -.1em;pointer-events:none;background:var(--tone,var(--paint,var(--pine)));
+ z-index:-1;clip-path:var(--dab);filter:url(#dry-brush);transform:rotate(-1.3deg);transition:transform .15s ease
+}
+body[data-page] .act-verb:before{border-radius:0}
+body[data-page] .act:nth-child(even) .act-verb:before{transform:rotate(1.5deg)}
+body[data-page] :is(.primary,.secondary){font:400 clamp(20px,1.79vw,28px)/1.12 var(--hand);min-height:clamp(46px,6.6vh,62px);padding:.58em 1.1em}
+body[data-page] .secondary,body[data-page] .round,body[data-page] .answers button,body[data-page] .chips button{
+ background:var(--sheet);border:1px solid var(--edge-stroke);box-shadow:var(--paper-shadow);color:var(--pine)
+}
+body[data-page] .secondary{border-radius:18% 24% 23% 12%/25% 18% 26% 22%}
+body[data-page] .primary:hover:before,body[data-page] .module-button.accent:hover:before{transform:rotate(.6deg) scale(1.035)}
+body[data-page] .primary.clay{--paint:var(--brick)}
+body[data-page] .textbtn{font:400 clamp(18px,1.54vw,25px)/1.2 var(--hand);gap:.3em}
+body[data-page] :is(.textbtn,.primary,.secondary) .icon{width:1em;height:1em}
+body[data-page] h2,body[data-page] h3{font-family:var(--hand);font-weight:400}
+body[data-page] h2{color:var(--pine)}
+body[data-page] .module-heading,body[data-page] .module-actions{user-select:none}
+body[data-page] .series h2{position:relative;color:var(--pine);transform:rotate(-1.8deg)}
+body[data-page] .series h2:after{top:98%;left:8%;right:8%}
+body[data-page] .play-act h3{color:var(--pencil)}
+body[data-page] .play-act small{color:var(--sky)}
+body[data-page] .faces .face{
+ background:#fffdfadd;border:2px solid #9f713127;border-radius:48% 44% 50% 42%/7% 7% 10% 10%;
+ box-shadow:var(--paper-shadow);color:var(--pencil)
+}
+body[data-page] .faces .face[aria-pressed=true]{border-color:#2d6e63;background:#e8f3e9c9;box-shadow:0 4px 0 #28675825}
+body[data-page] .face strong{font:400 clamp(20px,1.9vw,29px)/1.18 var(--hand)}
+body[data-page] .face small{font-size:clamp(13px,1.1vw,18px)}
+body[data-page] .prizes article{padding:22px 15px 26px;background:#fffdf8ba;border:0;box-shadow:none}
+body[data-page] .prizes h3,body[data-page] .guide h3{font-size:clamp(23px,2.3vw,34px);color:var(--pencil)}
+body[data-page] .guide p,body[data-page] #notice,body[data-page] dialog{box-shadow:var(--paper-shadow)}
+body[data-page] #notice{background:var(--pine)}
+body[data-page] .team,body[data-page] .panel{background:#ffffff8a}
+body[data-page] .team h3{font-size:1.5rem}
+body[data-page] .line strong{font:400 clamp(19px,1.55vw,26px)/1.18 var(--hand);color:var(--sky)}
+body[data-page] .line p{background:#e6f2ec}
+body[data-page] .line:nth-child(even) p{background:#fff1d1}
+body[data-page] .note p{background:none}
+body[data-page] .guide p,body[data-page] .side .team,body[data-page] dialog{border-radius:13px 20px 15px 24px}
+body[data-page] .loading{color:var(--pine);font:400 1.8rem var(--hand);background:#faf8f2}
+@media(max-width:1040px),(max-height:630px){
+ body[data-page]:not([data-page=home]){--space:2.8vw;--head:clamp(54px,10.2dvh,78px)}
+ body[data-page] :is(.module-button,.back){font-size:clamp(16px,2vw,20px);padding-inline:.48em}
+ body[data-page] .module-actions{gap:.4em}
+ body[data-page] #top h1.brush-title{font-size:clamp(25px,3.2vw,33px)}
+ body[data-page] .museum-roof{width:clamp(44px,6vw,68px)}
+ body[data-page] .textbtn{font-size:17px}
+ body[data-page] :is(.primary,.secondary){font-size:19px;min-height:44px;padding:.5em .87em}
+}
+@media(max-width:840px){
+ body[data-page=draw] .module-button>.icon{display:none}
+ body[data-page] .module-button.accent{padding-inline:.6em}
+ body[data-page] #top .module-actions{gap:3px}
+ body[data-page] .module-heading{gap:4px}
+}
+@media(max-width:720px),(max-height:430px){
+ body[data-page]:not([data-page=home]){--space:15px;--head:48px}
+ body[data-page] #top h1.brush-title{font-size:22px}
+ body[data-page] .museum-roof{width:45px}
+ body[data-page=draw] .module-button .mini-faces,body[data-page=book] .module-button>.icon{display:none}
+ body[data-page] .module-button{font-size:16px;padding:.35em}
+ body[data-page] .round{width:36px;height:36px}
+ body[data-page] .controls{gap:6px}
+}
+@media(max-width:565px){
+ body[data-page=draw] #top h1.brush-title,body[data-page=book] #top h1.brush-title{display:none}
+ body[data-page] .module-button{font-size:15px}
+}
+
+/* 组件和正式关卡都使用宿主的纸面。画廊的墙、书页、画布图层仍由组件绘制。 */
+:root[data-room]{color-scheme:light;background:transparent;--ink:var(--pencil);--accent:var(--pine);--edge:var(--edge-stroke)}
+:root[data-room] body{background:transparent;color:var(--pencil)}
+:root[data-room] button:focus-visible,:root[data-room] a:focus-visible{outline:3px solid #2376b2;outline-offset:3px}
+:root[data-room] :is(h2,h3){font-family:var(--hand);font-weight:400;color:var(--pine)}
+:root[data-room] :is(h2){font-size:clamp(25px,2.3vw,35px)}
+:root[data-room] :is(button.primary,a.primary,button.white,.restyle,.save-art,#addArt){
+ --paint:var(--pine);background:transparent;color:var(--white);box-shadow:none;border:0;
+ font-family:var(--hand);font-weight:400;position:relative;isolation:isolate
+}
+:root[data-room] :is(button.primary,a.primary,button.white,.restyle,.save-art,#addArt):before{
+ content:"";position:absolute;inset:-2px;pointer-events:none;clip-path:var(--dab);
+ background:var(--paint);filter:url(#dry-brush);z-index:-1;transform:rotate(-1deg)
+}
+:root[data-room] :is(button.primary,a.primary,button.white,.restyle,.save-art,#addArt):hover:before{transform:rotate(1.5deg)}
+:root[data-room] :is(button.primary,a.primary,button.white,.restyle,.save-art,#addArt):hover{color:var(--white);background:transparent;box-shadow:none}
+:root[data-room] :is(.ws-back,.pill,.restyle,.save-art,.side-tabs button,#addArt,.upload-material){
+ font:400 clamp(19px,1.68vw,27px)/1.18 var(--hand)
+}
+:root[data-room] .brush-defs{display:block;position:fixed;pointer-events:none;width:0;height:0}
+
+/* 空中画室 */
+:root[data-room=air]{--line:#85644232;--orange:var(--brick);--top:clamp(11px,2.2dvh,24px);--bottom:clamp(16px,3.4dvh,42px)}
+:root[data-room=air] #stage{background:transparent}
+:root[data-room=air] body.night #stage{background:#141416}
+:root[data-room=air] body header,:root[data-room=air] body:not(.welcome) header{background:none}
+:root[data-room=air] :is(#brushes,#mode,.dock,#receipt,.alternate,.top:not(.white),header .round,#tip){
+ background:var(--sheet);border:1px solid var(--edge-stroke);color:var(--pine);box-shadow:var(--paper-shadow)
+}
+:root[data-room=air] :is(button,a).top,:root[data-room=air] .mini{
+ font:400 clamp(17px,1.52vw,24px)/1.2 var(--hand)
+}
+:root[data-room=air] :is(button,a).top svg{width:1.04em;height:1.04em}
+:root[data-room=air] #brushList button{color:var(--sky);background:none}
+:root[data-room=air] #brushList button[aria-pressed=true]{background:#f9df9e7a;color:var(--brick);box-shadow:0 0 0 2px #e9ad36}
+:root[data-room=air] #brushList button:not([aria-pressed=true]):hover,:root[data-room=air] :is(.alternate,.top:not(.white),button:not(.swatch,.primary,.white,#mix)):hover:enabled{background:#f4ebd7;color:var(--pine)}
+:root[data-room=air] .live #camera svg{color:var(--pine)}
+:root[data-room=air] #intro h1{
+ position:relative;font:400 clamp(36px,min(6.25vw,10.5dvh),98px)/1.17 var(--hand);letter-spacing:.035em;
+ color:var(--pine);transform:rotate(-2deg);margin-bottom:clamp(30px,6.7dvh,66px)
+}
+:root[data-room=air] #intro h1 span{color:var(--brick)}
+:root[data-room=air] #intro h1:after{left:18%;right:17%;height:.088em}
+:root[data-room=air] .night #intro h1{color:#f9f2d6}
+:root[data-room=air] .night #intro h1 span{color:#ef9772}
+:root[data-room=air] #intro .start{gap:clamp(18px,2.4vw,48px)}
+:root[data-room=air] #intro .start button{font:400 clamp(20px,2vw,32px)/1.22 var(--hand);letter-spacing:.035em;height:clamp(50px,8vh,70px);padding:0 1.17em}
+:root[data-room=air] .start .primary{--paint:var(--brick)}
+:root[data-room=air] #intro .alternate{border-radius:22% 10% 20% 12%/27% 17% 22% 29%;transform:rotate(1.7deg)}
+:root[data-room=air] .dock{border-radius:28px 35px 29px 32px}
+:root[data-room=air] .square[aria-pressed=true],:root[data-room=air] #options [aria-pressed=true]{color:var(--white);background:var(--pine)}
+:root[data-room=air] :disabled{color:#8b8172;opacity:.63}
+:root[data-room=air] #sizeDot{background:var(--pine)}
+:root[data-room=air] #size::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--pine) var(--pos,20.5%),#dbd3c4 var(--pos,20.5%))}
+:root[data-room=air] #size::-webkit-slider-thumb{background:var(--pine);border:2px solid white;box-shadow:0 2px 4px #62442b44}
+:root[data-room=air] #sizeNum{color:var(--pencil)}
+:root[data-room=air] :is(.swatch,#mix):before{box-shadow:inset 0 0 0 1px #62442922;border-radius:52% 45% 56% 48%}
+:root[data-room=air] :is(.swatch,#mix)[aria-pressed=true]:before{box-shadow:0 0 0 3px #fffdf4,0 0 0 5px var(--pine)}
+:root[data-room=air] dialog{background:var(--white);border-color:var(--edge-stroke);color:var(--pine);border-radius:18px 27px 16px 21px}
+:root[data-room=air] dialog::backdrop{background:#33211755;backdrop-filter:blur(4px)}
+:root[data-room=air] #details,:root[data-room=air] .guide b{color:var(--pencil)}
+:root[data-room=air] #details .small{color:#675444}
+:root[data-room=air] #actions :is(button,a){font:400 19px var(--hand)}
+:root[data-room=air] #actions a.primary,:root[data-room=air] #actions a.primary:hover{color:var(--white);background:none}
+:root[data-room=air] :is(#toast,#status){background:var(--pine);color:var(--white);box-shadow:var(--paper-shadow)}
+:root[data-room=air] #preview{object-fit:contain;background:white}
+:root[data-room=air] .guide:nth-child(3) svg{color:var(--pine)}
+:root[data-room=air] .right{gap:clamp(4px,.68vw,12px)}
+:root[data-room=air] .right #save{margin-left:0}
+:root[data-room=air] body:not(.live) #mode{top:var(--top);bottom:auto;left:clamp(185px,36%,675px)}
+:root[data-room=air] .night #cursor{box-shadow:0 0 0 1px #fff}
+@media(max-width:950px){
+ :root[data-room=air] #help span{display:none}
+ :root[data-room=air] #help{width:39px;padding:0}
+ :root[data-room=air] #snap{padding-inline:10px}
+ :root[data-room=air] .right #save{padding-inline:15px}
+ :root[data-room=air] .right{gap:4px}
+}
+@media(max-width:820px){
+ :root[data-room=air] #snap span,:root[data-room=air] .right #save span{display:none}
+ :root[data-room=air] .right :is(.round,.top,#save,#help,#snap){width:36px;height:36px;padding:0}
+}
+@media(max-height:470px){
+ :root[data-room=air]{--bottom:10px;--top:9px}
+ :root[data-room=air] #intro{inset:46px 0 73px}
+ :root[data-room=air] #intro h1{font-size:clamp(28px,9.5dvh,40px);margin-bottom:20px}
+ :root[data-room=air] #intro .start button{height:38px;font-size:17px}
+ :root[data-room=air] .dock{padding-block:5px}
+}
+@media(max-height:470px) and (max-width:688px){
+ :root[data-room=air] #intro{bottom:104px}
+ :root[data-room=air] #intro h1{font-size:27px;margin-bottom:16px}
+}
+
+
+/* 绘本 */
+:root[data-room=book]{--accent:var(--pine);--cream:var(--white);--elev:var(--paper-shadow)}
+:root[data-room=book] body:before,:root[data-room=book] body:after{display:none}
+:root[data-room=book] header,:root[data-room=book] #readTop{padding-inline:clamp(18px,3vw,52px)}
+:root[data-room=book] :is(.light,.nav,#dock,#penbar,.history){
+ background:var(--sheet);border:1px solid var(--edge-stroke);color:var(--pine);box-shadow:var(--paper-shadow)
+}
+:root[data-room=book] #dock button{font-family:var(--hand);font-weight:400;font-size:clamp(17px,1.68vw,25px);color:var(--pine)}
+:root[data-room=book] #dock button:first-child{color:var(--brick)}
+:root[data-room=book] .sheet,:root[data-room=book] .paper{background:#fffefa}
+:root[data-room=book] .cover{background-color:#edae40}
+:root[data-room=book] :is(#panel,#panel.shelves){background:var(--white);box-shadow:0 12px 50px #58372433;border-radius:22px 30px 19px 25px}
+:root[data-room=book] #panel h2{font:400 clamp(25px,2.45vw,39px)/1.1 var(--hand);color:var(--pine)}
+:root[data-room=book] #panel .primary{font:400 20px/1.2 var(--hand)}
+:root[data-room=book] #panel .soft{color:var(--pine)}
+:root[data-room=book] :is(#leftSlot,#rightSlot){color:#8d6e45}
+:root[data-room=book] #app .nav{color:var(--pine)}
+:root[data-room=book] #app .nav:disabled{opacity:.36}
+:root[data-room=book] #toggle{background:var(--pine)}
+@media(max-width:850px),(max-height:540px){
+ :root[data-room=book] #dock button{font-size:16px;gap:6px}
+ :root[data-room=book] .pill{font-size:17px}
+ :root[data-room=book] :is(#dock,#penbar){max-width:97vw}
+}
+/* 漫游与再创作。保留展厅的透视和光影，在墙面上叠一层淡纸纹。 */
+:root[data-room=gallery] #addArt{position:absolute}
+:root[data-room=gallery] main .grain{opacity:.14}
+:root[data-room=gallery] main #room{filter:saturate(.84)}
+:root[data-room=gallery] .front{border-radius:2px 5px 5px 2px}
+:root[data-room=gallery] .plus{color:var(--pine)}
+:root[data-room=gallery] #message{background:var(--sheet);color:var(--pencil);border:1px solid var(--edge-stroke);box-shadow:var(--paper-shadow)}
+:root[data-room=gallery] .workshop{
+ --ink:var(--pencil);--accent:var(--brick);--sub:#705b42;--line:#87603d27;--warm:#fff5dc;
+ background:transparent
+}
+:root[data-room=gallery] .workshop .desk{background:linear-gradient(135deg,#fffdf8,#faf5e8)}
+:root[data-room=gallery] .workshop .side{background:#fffefb}
+:root[data-room=gallery] .workshop .side-tabs{background:#fffefb}
+:root[data-room=gallery] .workshop .desk-bottom h1{font-family:var(--hand);font-weight:400;letter-spacing:.03em;color:var(--pine);font-size:clamp(22px,2.12vw,36px)}
+:root[data-room=gallery] .workshop .review{background:#fff5da;box-shadow:none;border-radius:18px 25px 24px 13px}
+:root[data-room=gallery] .workshop .review-head{color:var(--brick)}
+:root[data-room=gallery] .workshop .side-tabs button{font-family:var(--hand);font-weight:400}
+:root[data-room=gallery] .workshop .side-tabs button[aria-pressed=true]:after{background:var(--sun);filter:url(#dry-brush);transform:rotate(-1deg)}
+:root[data-room=gallery] .workshop .portraits button{font:400 clamp(15px,1.3vw,21px)/1.3 var(--hand)}
+:root[data-room=gallery] .workshop .ws-back{color:var(--pine);background:var(--sheet);box-shadow:var(--paper-shadow)}
+:root[data-room=gallery] .workshop .restyle,:root[data-room=gallery] .workshop .save-art{position:relative;--paint:var(--pine)}
+:root[data-room=gallery] .workshop .restyle:before{transform:rotate(-.6deg)}
+:root[data-room=gallery] .workshop .upload-material{border-radius:14px;background:var(--brick)}
+@media(max-height:580px),(max-width:900px){
+ :root[data-room=gallery] .workshop :is(.ws-back,.restyle,.save-art,.side-tabs button){font-size:17px}
+ :root[data-room=gallery] .workshop .desk-bottom h1{font-size:19px}
+}
+
+
+/* 横屏选人、挑笔。一个屏幕能看到全部选项和进入按钮，后续增加艺术家可以换行。 */
+@media(orientation:landscape){
+ body[data-page] .faces{gap:clamp(6px,1.22vw,20px);margin:clamp(14px,3.6dvh,44px) auto}
+ body[data-page] .faces .face{flex:1 1 13%;width:auto;min-width:0;max-width:min(18.2vw,210px);padding:clamp(13px,2.85dvh,32px) .45vw clamp(12px,2.36dvh,25px)}
+ :where(body[data-page]) .faces .face>:is(.portrait,.inkmark,.replace,.samplemark){width:min(83%,22dvh);margin-bottom:1dvh}
+ :where(body[data-page]) .faces .sample>.replace{height:auto;object-fit:contain}
+ :where(body[data-page]) .faces .face small{line-height:1.46}
+ :where(body[data-page]) .faces .sample small{max-width:12em}
+ body:is([data-page=jury],[data-page=brushes]) main{padding-block:2dvh 4dvh}
+ body[data-page] .jury>.actions{margin:1.5dvh auto}
+ body[data-page] .jury>p{margin-top:1dvh}
+ :where(body[data-page]) .desk{align-items:center}
+ :where(body[data-page]) .station{width:100%;min-width:0;max-width:1050px}
+ :where(body[data-page]) .station .pad{width:min(100%,calc((100dvh - var(--head) - 221px) * 1.579));margin:auto}
+ :where(body[data-page]) .toolbar,:where(body[data-page]) .colors,:where(body[data-page]) .under{flex-wrap:nowrap}
+ :where(body[data-page]) .side{align-self:stretch;padding-block:2.3dvh 0}
+ :where(body[data-page]) .team>div>div{flex-direction:row;gap:.6vw}
+ :where(body[data-page]) .finish{gap:1.3dvh;padding-bottom:6px}
+ body[data-page=review] main{padding-block:2dvh}
+ :where(body[data-page]) .review .panel{max-height:calc(95dvh - var(--head));overflow:auto;overscroll-behavior:contain}
+ :where(body[data-page]) .exhibit .print img{max-height:48dvh;object-fit:contain}
+ :where(body[data-page]) .review .exhibit{margin:0;align-self:center;position:static}
+}
+@media(orientation:landscape) and (max-height:680px){
+ :where(body[data-page]) .jury h2,:where(body[data-page]) .reward h2,:where(body[data-page]) .instruction h2{font-size:clamp(23px,5.4dvh,36px)}
+ :where(body[data-page]) .jury>p,:where(body[data-page]) #count{font-size:15px}
+ :where(body[data-page]) .faces .face>i{width:22px;height:22px;font-size:.72rem;right:4px;top:5px}
+ :where(body[data-page]) .faces .face>.samplemark{font-size:clamp(26px,6dvh,42px)}
+ body[data-page] .faces .face{padding-block:2dvh}
+ body[data-page] .face strong{font-size:clamp(16px,3.85dvh,22px)}
+ body[data-page] .face small{font-size:13px}
+ body[data-page] .faces{margin:2dvh auto}
+ body:is([data-page=appreciation],[data-page=reward]) main{padding-block:2dvh}
+ :where(body[data-page]) .encounter .caption{font-size:14px;margin-top:1.8dvh;line-height:1.4}
+ :where(body[data-page]) .prizes{margin:2dvh auto}
+ body[data-page] .prizes article{padding:1.8dvh 1vw}
+ :where(body[data-page]) .prizes article :is(.portrait,.inkmark){width:20dvh}
+ :where(body[data-page]) .prizes article :is(small,p){font-size:14px;line-height:1.45}
+ :where(body[data-page]) .reward .over,:where(body[data-page]) .instruction .over{margin-bottom:1dvh}
+ :where(body[data-page]) .instruction .steps{margin-bottom:3dvh}
+ :where(body[data-page]) #ask>p:not(.over){margin:2dvh 0 3dvh;line-height:1.55;font-size:16px}
+ :where(body[data-page]) .answers,:where(body[data-page]) .chips{gap:8px;margin:10px 0 0}
+ :where(body[data-page]) .answers button,:where(body[data-page]) .chips button{font-size:15px;padding:6px 11px;min-height:38px;border-radius:13px}
+ :where(body[data-page]) .answers button{padding-inline:17px}
+ :where(body[data-page]) .review .print{padding:7px;margin-bottom:12px}
+ :where(body[data-page]) .review .panel{padding:12px}
+ :where(body[data-page]) .review .panel small{font-size:13px;margin-bottom:12px}
+ :where(body[data-page]) .review .line p{font-size:14px;padding:6px 8px;line-height:1.57}
+ :where(body[data-page]) .review .line>.portrait{width:40px}
+ :where(body[data-page]) .review .exhibit .actions{gap:2px 7px;margin-top:4px}
+ :where(body[data-page]) .review .exhibit{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px}
+ :where(body[data-page]) .review .exhibit .print{width:100%;margin:0 0 4px}
+ :where(body[data-page]) .review .exhibit .actions{margin:0}
+ :where(body[data-page]) .review .exhibit .actions:last-of-type{width:100%}
+ :where(body[data-page]) .review .exhibit #send{margin-top:0}
+ :where(body[data-page]) .review .exhibit .print img{max-height:calc(93dvh - var(--head) - 163px)}
+}
+@media(orientation:landscape) and (max-height:490px){
+ body:is([data-page=appreciation],[data-page=reward],[data-page=jury],[data-page=brushes]) #root{padding-block:4px 7px}
+ body[data-page] .jury .actions{margin:1.7dvh auto .4dvh;gap:12px}
+ :where(body[data-page]) .jury>p,:where(body[data-page]) #count{line-height:1.3;font-size:14px}
+ body[data-page] .faces .face{gap:2px}
+ body[data-page] .face small{font-size:clamp(10px,1.52vw,13px)}
+ :where(body[data-page]) .faces .face>:is(.portrait,.inkmark,.replace,.samplemark){width:min(78%,19dvh);margin:0}
+ body[data-page] :is(.jury,.exhibit,.reward,.instruction,.panel) :is(.primary,.secondary,.textbtn){min-height:32px;padding:.32em .7em;font-size:16px}
+ body[data-page] .jury>.textbtn{font-size:15px}
+ :where(body[data-page]) .faces .face>i{width:16px;height:16px;font-size:.6rem;top:3px;right:3px}
+ :where(body[data-page]) .encounter .artwrap{width:min(100%,61dvh)}
+ :where(body[data-page]) .encounter .caption{font-size:12px}
+ :where(body[data-page]) .instruction .steps{margin-bottom:2dvh}
+ :where(body[data-page]) .instruction .over,:where(body[data-page]) .reward .over{font-size:14px}
+ :where(body[data-page]) .instruction h2{font-size:clamp(19px,3.2vw,26px)}
+ :where(body[data-page]) .answers,:where(body[data-page]) .chips{gap:6px}
+ :where(body[data-page]) .answers button,:where(body[data-page]) .chips button{min-height:32px;font-size:14px;padding:4px 8px}
+ :where(body[data-page]) .chips i{width:14px;height:14px}
+ :where(body[data-page]) .prizes article p{font-size:13px}
+ body[data-page] .prizes h3{font-size:20px;margin-block:3px}
+ body[data-page] .panel h2{font-size:20px}
+ :where(body[data-page]) .review .exhibit .print img{max-height:calc(94dvh - var(--head) - 138px)}
+ :where(body[data-page]) .review .exhibit #send,:where(body[data-page]) .review .exhibit .actions :is(.primary,.secondary,.textbtn){min-height:30px;padding:.33em .5em;font-size:15px}
+ :where(body[data-page]) .review .exhibit .actions .round{width:30px;height:30px;font-size:13px}
+ :where(body[data-page]) .review .exhibit #keep svg,:where(body[data-page]) .review .exhibit #hang svg{display:none}
+ :where(body[data-page]) .prizes article :is(.portrait,.inkmark){width:18dvh}
+}
+@media(orientation:landscape) and (max-height:730px), (orientation:landscape) and (max-width:960px){
+ body:is([data-page=studio],[data-page=design]) #root{padding-block:4px 10px}
+ :where(body[data-page]) .desk{gap:2.4vw;grid-template-columns:minmax(0,1fr) clamp(158px,20.5vw,222px)}
+ :where(body[data-page]) .side{gap:2dvh;padding-top:6px}
+ :where(body[data-page]) .station .pad{width:min(100%,calc((100dvh - var(--head) - 168px) * 1.5789))}
+ :where(body[data-page]) .toolbar{margin-bottom:8px;gap:6px}
+ :where(body[data-page]) .tools{gap:2px}
+ :where(body[data-page]) .tools button{font-size:12px;min-width:42px;min-height:48px;padding:4px 5px}
+ :where(body[data-page]) .colors{margin:11px 0 5px}
+ :where(body[data-page]) .swatches button,:where(body[data-page]) .custom{width:min(3.9vw,33px)}
+ :where(body[data-page]) .under{gap:3px;line-height:1.3}
+ :where(body[data-page]) .under #tip{font-size:13px}
+ body[data-page] .under .textbtn{font-size:16px;padding:3px 6px;min-height:32px}
+ body[data-page] :is(.edit,.under) .round{width:34px;height:34px;font-size:14px}
+ :where(body[data-page]) .edit{gap:5px}
+ :where(body[data-page]) .team{padding:2dvh .7vw}
+ body[data-page] .team h3,body[data-page] .guide h3{font-size:21px;margin:0 0 1dvh}
+ :where(body[data-page]) .team span:not(.portrait){font-size:15px}
+ :where(body[data-page]) .team>div>div{margin-top:1.4dvh}
+ :where(body[data-page]) .team .portrait{width:10.7dvh}
+ :where(body[data-page]) .guide .portrait{width:18dvh}
+ :where(body[data-page]) .guide p{font-size:14px;line-height:1.55;padding:12px;margin-top:16px;min-height:0}
+ :where(body[data-page]) .finish{padding-bottom:0}
+ body[data-page] .finish :is(.primary,.secondary,.textbtn){font-size:18px;padding:.45em .15em;min-height:42px}
+}
+@media(orientation:landscape) and (max-height:490px){
+ body:is([data-page=studio],[data-page=design]) #root{padding-block:2px 5px}
+ :where(body[data-page]) .desk{gap:2vw;grid-template-columns:minmax(0,1fr) clamp(133px,20.5vw,188px)}
+ :where(body[data-page]) .side,:where(body[data-page]) .finish{gap:1.25dvh;padding-top:0}
+ :where(body[data-page]) .station .pad{width:min(100%,calc((100dvh - var(--head) - 128px) * 1.5789))}
+ :where(body[data-page]) .tools button{font-size:11px;min-width:33px;min-height:36px;gap:2px;padding:3px;border-radius:9px}
+ :where(body[data-page]) .tools button svg{font-size:12px}
+ :where(body[data-page]) .tools button span{white-space:nowrap}
+ :where(body[data-page]) .colors{margin:8px 0 5px;gap:6px}
+ :where(body[data-page]) .swatches{gap:clamp(4px,1.08vw,10px)}
+ :where(body[data-page]) .swatches button,:where(body[data-page]) .custom{width:clamp(23px,3.65vw,27px)}
+ :where(body[data-page]) .size{font-size:12px;gap:3px}
+ :where(body[data-page]) .size input{width:clamp(56px,9vw,84px)}
+ :where(body[data-page]) .under #tip{font-size:11px;line-height:1.3;max-width:54%}
+ body[data-page] .under .textbtn{padding:.2em .27em;font-size:14px}
+ body[data-page] :is(.edit,.under) .round{height:28px;width:28px}
+ body[data-page] .finish :is(.primary,.secondary,.textbtn){font-size:16px;padding:.25em .15em;min-height:32px}
+ :where(body[data-page]) .team{padding:1.3dvh .4vw}
+ :where(body[data-page]) .team>div>div{gap:1vw}
+ :where(body[data-page]) .team span:not(.portrait){font-size:14px;min-width:4em;text-align:left}
+ :where(body[data-page]) .team small{display:none}
+ body[data-page] .team h3,body[data-page] .guide h3{font-size:18px}
+ :where(body[data-page]) .guide p{font-size:13px;padding:8px}
+}
+
+@media(orientation:landscape) and (max-height:340px){
+ :where(body[data-page]) .guide p{margin-top:12px;padding-block:6px;line-height:1.4}
+ :where(body[data-page]) .guide .portrait{width:15dvh}
+ :where(body[data-page]) .finish{gap:3px}
+ :where(body[data-page]) .team>div>div{margin-top:3px}
+ :where(body[data-page]) .team .portrait{width:9dvh}
+ :where(body[data-page]) .station .pad{width:min(100%,calc((100dvh - var(--head) - 134px) * 1.5789))}
+ :where(body[data-page]) .under #tip{max-width:48%}
+}
+
+/* 收藏的两层画笔，详情和首次通关礼物。 */
+#brush-cabinet{width:min(100%,1160px);display:grid;gap:clamp(14px,5.5dvh,60px)}
+.rack h2{display:flex;gap:1em;align-items:center;font:400 clamp(21px,min(2.6vw,4.7dvh),40px)/1.2 var(--hand);margin-bottom:clamp(8px,2.4dvh,25px)}
+.rack h2:after{content:"";flex:1;background:#9253193a;height:2px;transform:rotate(-.18deg);clip-path:var(--dab)}
+.rack>div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:clamp(10px,2.2vw,34px)}
+.rack .sample{position:relative;justify-content:flex-start;gap:clamp(10px,1.85vw,28px);padding:clamp(10px,2.7dvh,35px) 2.3vw;
+ background:#fffcf6e6;box-shadow:var(--paper-shadow);border:1.5px solid var(--edge-stroke);border-radius:5% 7% 5% 4%/10% 12% 8% 9%;text-align:left;color:var(--pencil)}
+.rack .sample:hover{transform:translateY(-3px);border-color:#a88954;box-shadow:0 6px 0 #63361b12}
+.rack .portrait{width:clamp(74px,min(16vw,20dvh),194px);transition:transform .22s}
+.rack .sample:hover .portrait{transform:rotate(-3deg)}
+.rack .sample strong,.gifts strong,.tool-note h3{font:400 clamp(21px,min(2.6vw,4.7dvh),42px)/1.22 var(--hand);display:block;color:var(--pencil)}
+.rack .sample small{display:block;font-size:clamp(13px,1.3vw,20px);margin-top:.32em}
+.rack .sample em{display:inline-flex;align-items:center;gap:.38em;font:500 clamp(12px,1.13vw,16px)/1.25 system-ui;color:var(--pine);margin-top:1em}
+.rack .sample em:has(.ico-lock){color:#86654a}
+.rack .sample .ico-next{margin-left:auto;color:var(--pine);width:1.18em}
+.rack .samplemark,.tool-note .samplemark{width:min(7.3vw,12dvh,105px);flex:none;aspect-ratio:1;margin:0;font-size:clamp(22px,3vw,48px);border-radius:52% 44% 48% 50%}
+.rack.basic .sample{gap:1.2vw;padding-inline:1.55vw}
+.rack.basic .sample small{font-size:clamp(12px,1.12vw,17px)}
+.rack.basic .sample strong,.tool-note h3{font-size:clamp(19px,2.1vw,32px)}
+dialog:is(.star-gift,.tool-info){margin:auto;width:min(650px,92vw);text-align:center;color:var(--pencil);padding:clamp(18px,3.1dvh,34px) clamp(20px,3vw,42px)}
+dialog:is(.star-gift,.tool-info) .actions{justify-content:center;gap:2vw;margin-top:clamp(16px,3.25dvh,33px)}
+dialog:is(.star-gift,.tool-info) .dialogHead{margin-bottom:clamp(12px,2.4dvh,28px)}
+.tool-info .artist-note,.tool-note{display:flex;align-items:center;gap:1.2em;text-align:left}
+.artist-note{margin-bottom:1.5em}
+.artist-note .portrait{width:20%}
+.tool-note{padding:1em 1.2em;background:#f7eedc;border-radius:16px 23px 20px 14px}
+.tool-note h3{margin-bottom:.22em}
+.tool-note .example{width:26%;flex:none;transform:rotate(-2deg);background:white;padding:6px;box-shadow:var(--paper-shadow)}
+.tool-note .example>*{width:100%;max-height:15dvh;object-fit:contain;display:block}
+.stamp-list{display:flex;gap:.35em;align-items:center;font-size:.9em;margin-top:.4em}
+.stamp-list svg,.gifts i>svg:not(.icon){width:1.5em;height:1.5em;color:#c77d14}
+dialog.star-gift{width:min(820px,92vw)}
+.star-gift .dialogHead{justify-content:center;position:relative}
+.star-gift .dialogHead h2{font-size:clamp(27px,4.2vw,48px)}
+.star-gift .dialogHead button{position:absolute;right:-.6em}
+.gifts{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:1.1vw;margin:2.8dvh auto}
+.gifts>div{display:grid;justify-items:center;gap:.4em;align-items:center;background:#f7ebd9;border-radius:7% 8% 5% 6%;padding:2dvh .42em}
+.gifts>div:nth-child(2){background:#e1ede4}
+.gifts>div:last-child{background:#faefc9}
+.gifts .portrait,.gifts i{width:auto;height:clamp(68px,15dvh,140px);display:flex;align-items:center;color:var(--pine);font-size:clamp(22px,min(4.5vw,7.5dvh),60px)}
+.gifts i>svg:not(.icon){width:1em;height:1em}
+.gifts i>svg:last-child{color:var(--sky)}
+.gifts strong{font-size:clamp(17px,min(2.3vw,3.9dvh),30px)}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.still) .star-gift[open] .gifts>div{animation:gift-in .45s both}
+ .gifts>div:nth-child(2){animation-delay:.1s!important}
+ .gifts>div:nth-child(3){animation-delay:.2s!important}
+}
+@keyframes gift-in{from{transform:translateY(12px) rotate(-3deg);opacity:0}65%{transform:translateY(-5px) rotate(1.5deg)}}
+@media(max-height:560px),(max-width:830px){
+ .rack.basic .sample small,.rack.basic .ico-next{display:none}
+ .rack.basic .sample{justify-content:center;gap:1.6vw}
+ .rack .sample em{margin-top:.37em}
+ .rack .sample small{margin-top:.1em}
+ .tool-info .artist-note{margin-bottom:.5em}
+ .tool-note{padding:.6em 1em}
+ .tool-info p,.star-gift p{font-size:14px;line-height:1.5}
+ .tool-info .portrait{width:min(18%,21dvh)}
+ .gifts>div{gap:.16em}
+ dialog:is(.star-gift,.tool-info) .actions>button{font-size:18px;min-height:38px;padding:8px 18px}
+}
+
+/* 绘本把书架、编辑和阅读合并到宿主顶栏，翻页和时间操作留在书的下方。 */
+body[data-page=book]:not([data-page=home]){--head:clamp(50px,8.9dvh,82px);--space:clamp(14px,3.2vw,68px)}
+body[data-page=book] #top h1.brush-title{font-size:clamp(22px,min(3vw,5dvh),44px)}
+body[data-page=book] #top .module-button{font-size:clamp(16px,1.65vw,25px);padding:.38em .51em;min-height:38px}
+body[data-page=book] #top .accent{padding-inline:.84em}
+body[data-page=book] #top .tiny{padding:0;width:clamp(34px,3vw,46px)}
+body[data-page=book] #top .tiny span{display:none}
+body[data-page=book] #top .tiny .icon{display:block;width:1.12em;height:1.12em}
+body[data-page=book] #top #book-options{margin:0;inset:var(--head) var(--space) auto auto;padding:10px;flex-direction:column;gap:0;border-radius:14px 20px;border:1px solid var(--edge-stroke);box-shadow:0 12px 28px #67432028;background:var(--white)}
+body[data-page=book] #top #book-options:not(:popover-open){display:none}
+body[data-page=book] #book-options .module-button{width:100%;justify-content:flex-start}
+body[data-page=book] #top :is(.module-actions,#book-edit,#book-read){gap:clamp(2px,.65vw,16px)}
+body[data-page=book] #top .module-actions[inert]{opacity:.5}
+@media(max-width:912px){
+ body[data-page=book] #top .module-button{padding-inline:.36em}
+ body[data-page=book] #top .module-button:not(.tiny)>.icon{display:none}
+ body[data-page=book] #top .accent{padding-inline:.55em}
+}
+@media(max-width:726px){
+ body[data-page=book] #top .module-actions,body[data-page=book] #top #book-edit{gap:1px}
+ body[data-page=book] #top h1.brush-title{display:none}
+ body[data-page=book] #top{gap:4px}
+}
+:root[data-room=book] #app{display:grid;grid-template:"spread spread" minmax(0,1fr) "tools play" auto/auto auto;justify-content:center;column-gap:clamp(12px,2vw,42px);padding-bottom:clamp(7px,1.7dvh,19px)}
+:root[data-room=book] #app :is(header,#readTop){display:none}
+:root[data-room=book] #app #desk{grid-area:spread;container-type:size;align-self:stretch;width:100vw;justify-self:center;min-width:0;max-width:none}
+:root[data-room=book] #app #wrap{width:min(calc((100cqh - clamp(14px,3dvh,30px))*1.53),calc(100cqw - clamp(108px,13vw,224px)));aspect-ratio:1.53;margin:0}
+:root[data-room=book] #app .nav{top:50%;width:clamp(38px,3.9vw,60px);translate:0 -50%}
+:root[data-room=book] #app .nav.prev{left:auto;right:calc(100% + clamp(9px,1.55vw,38px))}
+:root[data-room=book] #app .nav.next{right:auto;left:calc(100% + clamp(9px,1.55vw,38px))}
+:root[data-room=book] #app footer{grid-area:tools;height:auto;justify-self:end;min-width:0}
+:root[data-room=book] #app #transport{grid-area:play;justify-self:start;margin:0;padding:0;height:auto;gap:clamp(6px,1vw,18px);min-width:0}
+:root[data-room=book] #app #time{width:clamp(95px,12.5vw,256px)}
+:root[data-room=book] #app #dock{padding:clamp(3px,.75dvh,9px) .65vw;gap:.18vw}
+:root[data-room=book] #app #dock button{padding:0 .88vw;gap:.45vw;font-size:clamp(16px,1.5vw,24px);height:clamp(35px,6.5dvh,52px);width:auto;flex-direction:row}
+:root[data-room=book] #app #dock button svg{width:1em;height:1em}
+:root[data-room=book] #app #penbar{padding:6px 14px}
+:root[data-room=book] #app #pieceBank{max-width:72vw}
+:root[data-room=book] #app:is(.read,.empty.single,:has(#penbar:not([hidden]))) #transport{grid-column:1/3;justify-self:center;justify-content:center}
+:root[data-room=book] #app:is(.empty.single,:has(#penbar:not([hidden]))) footer{grid-column:1/3;justify-self:center}
+:root[data-room=book] #app:is(.empty.single,:has(#penbar:not([hidden]))) #transport{display:none}
+:root[data-room=book] #app.read #transport{display:flex;min-height:37px}
+:root[data-room=book] #app.read #playHint{position:static;translate:none;font-size:clamp(12px,1.25vw,18px)}
+@media(max-width:1100px){
+ :root[data-room=book] #app #dock button{font-size:17px;padding-inline:.68vw}
+ :root[data-room=book] #app #dock .sep{display:none}
+ :root[data-room=book] #app #dock.withBank button svg{display:none}
+}
+@media(max-width:960px){
+ :root[data-room=book] #app #dock button svg{display:none}
+ :root[data-room=book] #app #dock button{padding-inline:.82vw}
+ :root[data-room=book] #app #pieceBank{max-width:62vw}
+}
+@media(max-width:780px){
+ :root[data-room=book] #app #dock button{min-width:36px;font-size:16px;padding-inline:.4vw}
+ :root[data-room=book] #app #dock button span{display:none}
+ :root[data-room=book] #app #dock:is(.withBank,:not(.withBank)) button svg{display:block;width:20px;height:20px}
+ :root[data-room=book] #app #time{width:14vw}
+ :root[data-room=book] #app #counter{gap:3px}
+ :root[data-room=book] #app #transport .sep{display:none}
+}
+
+
+/* 评审名册使用展厅的原版头像。未开放的也保留颜色和姓名。 */
+#jury-roster{width:min(100%,1110px);text-align:center}
+#jury-roster h2{font-size:clamp(25px,4.9dvh,46px)}
+#jury-roster>p{margin:.3em 0 1em;font-size:clamp(13px,1.98dvh,19px);line-height:1.4}
+.roster{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(6px,1.6dvh,19px) 1vw}
+.roster .member{position:relative;flex-direction:column;gap:.2em;padding:.55dvh .2em;border:1.5px solid transparent;border-radius:19% 13% 21% 13%;color:var(--pencil)}
+.roster .member:disabled{opacity:1}
+.roster .member i{position:absolute;right:9%;top:7%;display:grid;place-items:center;color:#876a50;font-size:clamp(10px,1.5dvh,14px)}
+.roster .member strong{font:400 clamp(15px,min(1.7vw,2.75dvh),25px)/1.1 var(--hand);letter-spacing:.02em;white-space:nowrap}
+.roster .member .portrait{width:clamp(34px,min(12.3dvh,9.3vw),125px)}
+.roster .member:enabled,.roster .member[data-id=vangogh]{background:#fff4d9bb;border-color:#d7b16885}
+.roster .member[aria-pressed=true]{background:#dfefe5;border-color:var(--pine);box-shadow:var(--paper-shadow)}
+.roster .member[aria-pressed=true] i{background:var(--pine);color:white;border-radius:50%;padding:3px}
+.roster .member[aria-pressed=false] i{display:none}
+#jury-roster .actions{justify-content:center;margin-top:clamp(10px,2.5dvh,32px)}
+.rack.artists>div:has(>button:only-child){grid-auto-columns:100%}
+.rack.artists .pen-sample{width:42%;max-height:16dvh;object-fit:contain;cursor:inherit;margin-left:auto;pointer-events:none}
+.rack.artists .sample .ico-next{margin-left:2vw}
+@media(max-width:680px){.rack.artists .pen-sample{width:31%}}
+:root[data-room=gallery] .locked-review{color:var(--pine);padding-inline:1em;line-height:1.6;font-size:16px}
+@media(max-height:530px){
+ #jury-roster h2{display:none}
+ #jury-roster>p{margin:0 0 .45em}
+ .roster{row-gap:5px}
+ .roster .member{padding:0;gap:.1em}
+ .roster .member strong{font-size:clamp(13px,3.6dvh,18px)}
+ #jury-roster .actions{margin-top:1.8dvh}
+ #jury-roster .actions :is(a,button){min-height:36px;font-size:17px;padding:6px 15px}
+}
+:root[data-room=gallery] .portraits button:disabled{opacity:.8;cursor:default}
+:root[data-room=gallery] .portraits button:disabled .likeness{position:relative}
+:root[data-room=gallery] .portraits button:disabled .likeness:after{content:"";position:absolute;right:0;bottom:3px;width:8px;height:8px;border-radius:50%;background:#ab8964;border:1px solid white}
+

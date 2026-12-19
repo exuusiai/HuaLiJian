@@ -1,0 +1,30 @@
+{
+  "name": "hualijian",
+  "private": true,
+  "description": "画里见 · 互动美育画室",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "components",
+    "src/web/integrations",
+    "tests/verify"
+  ],
+  "scripts": {
+    "build:components": "node components/build.mjs",
+    "build:app": "node src/web/integrations/build.mjs && node src/web/pack.mjs",
+    "build": "npm run build:components && npm run build:app",
+    "start": "node src/server/chat-server.mjs --port=18758",
+    "test": "node --test \"src/server/*.test.mjs\" \"tests/contracts/*.test.mjs\" \"components/tests/*.test.mjs\"",
+    "doctor": "node tests/verify/verify.mjs doctor",
+    "verify": "node tests/verify/verify.mjs all",
+    "check:release": "node scripts/check-release.mjs",
+    "check:public": "node scripts/check-release.mjs --public"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/exuusiai/HuaLiJian.git"
+  },
+  "homepage": "https://github.com/exuusiai/HuaLiJian#readme"
+}

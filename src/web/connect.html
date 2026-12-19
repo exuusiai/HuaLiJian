@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>连接中国移动 MoMA · 蒙德里安</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#f8f6ee;color:#202120;font:16px/1.7 system-ui,"PingFang SC",sans-serif}
+main{width:min(510px,92%);background:#fffefa;border:2px solid;box-shadow:5px 5px;border-radius:8px;overflow:hidden}
+.strip{display:grid;grid-template-columns:6fr 2fr 3fr 1fr;height:22px;gap:4px;border-bottom:3px solid;background:#202120}
+i{background:#d8432d}i+i{background:white}i+i+i{background:#2154b0}i:last-child{background:#ffcf32}
+section{padding:clamp(20px,5vw,38px)}
+h1{font-size:27px;line-height:1.4;margin:4px 0 8px}b{font-size:14px;color:#204f9e}p{font-size:14px;color:#56534b}label{display:block;font-weight:650;margin-top:22px}
+input,button{font:inherit;display:block;width:100%;border-radius:6px;border:1px solid #68665f;padding:11px 15px;margin:8px 0}
+button{margin:14px 0;background:#202120;color:white;cursor:pointer;font-weight:700}button:disabled{opacity:.6}button:hover{background:#204f9e}
+:focus-visible{outline:3px solid #2154b0;outline-offset:3px}a{color:#204f9e}#result{margin:0;color:#91372a}#result.ok{color:#204f9e}
+[hidden]{display:none}
+</style>
+<main>
+  <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <section>
+    <b>中国移动 MoMA　/　队内测试</b>
+    <h1>和蒙德里安聊聊</h1>
+    <p>使用 DeepSeek-V4.1-Flash。连接时会向 MoMA 发送一句测试问题，消耗少量比赛额度。</p>
+    <form autocomplete="off" method="post" action="/api/connect">
+      <label for="key">MoMA API Key</label>
+      <input id="key" type="password" placeholder="粘贴比赛发放的密钥" autocomplete="off" spellcheck="false" required maxlength="1100">
+      <button>验证并进入聊天 →</button>
+    </form>
+    <p id="result" role="status"></p>
+    <p>密钥由本机服务临时保管，验证时只发给中国移动网关，不写入项目文件或浏览器存储。请使用团队自编问题测试。</p>
+    <a id="back" href="/chat.html" hidden>返回已连接的对话</a>
+  </section>
+</main>
+<script>
+const form=document.querySelector('form'), field=document.querySelector('#key')
+const result=document.querySelector('#result'), button=document.querySelector('button')
+form.onsubmit=async event=>{
+  event.preventDefault()
+  if (button.disabled) return
+  const body=JSON.stringify({key:field.value.trim()})
+  field.value=''
+  button.disabled=true
+  result.className='ok'
+  result.textContent='正在请蒙德里安回答一个绘画问题…'
+  try{
+    const r=await fetch('/api/connect',{method:'POST',headers:{'Content-Type':'application/json'},body})
+    const answer=await r.json()
+    if(r.ok && answer.source==='model'){
+      try { sessionStorage.setItem('moma-welcome',answer.text) } catch {}
+      location.replace('/chat.html')
+      return
+    }
+    result.className=''
+    result.textContent=answer.message||'连接失败。请检查密钥。'
+  }catch{
+    result.className=''
+    result.textContent='连接中断，请确认本机测试服务还在运行。'
+  }finally{button.disabled=false}
+}
+</script></html>

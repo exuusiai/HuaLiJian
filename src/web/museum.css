@@ -1,0 +1,164 @@
+/* 主程序的导航占独立一行，不覆盖画布、镜头或组件自身的工具。 */
+body:is([data-page=draw],[data-page=gallery],[data-page=book]){
+ --head:clamp(50px,7.2dvh,76px);
+ --space:clamp(16px,2.45vw,48px);
+ --bar-ink:#524739;
+ --bar-wash:#69532710;
+ --bar-focus:#286758;
+ --bar-paper:#fffaf0;
+ overflow:hidden;height:100dvh;min-height:0;
+ background:var(--bar-paper)
+}
+body[data-page=draw]{--bar-paper:#1b1a1d;--bar-ink:#fff6e9;--bar-wash:#fff3dc15;--bar-focus:#ffb169;background:#141416}
+body[data-page=gallery]{--bar-paper:#fffcf4;--bar-focus:#a44718}
+body[data-page=book]{--bar-paper:#fffcf4;--bar-focus:#865222}
+body[data-page=book] #notice{bottom:clamp(62px,11dvh,104px)}
+body:is([data-page=draw],[data-page=gallery],[data-page=book]) #top{
+ display:flex;justify-content:space-between;gap:.5rem;background:var(--bar-paper);color:var(--bar-ink);
+ border-bottom:1px solid var(--bar-wash);font-size:clamp(14px,1.27vw,19px);white-space:nowrap
+}
+body:is([data-page=draw],[data-page=gallery],[data-page=book]) #top h1{
+ display:flex;align-items:center;font:600 1.15em/1.2 system-ui,"PingFang SC",sans-serif;letter-spacing:.025em
+}
+.module-heading,.module-actions,.module-actions>div,.mini-faces{display:flex;align-items:center}
+.module-heading,.module-actions,.module-actions>div{gap:clamp(4px,.75vw,18px)}
+.module-heading h1:before{content:"";width:1px;height:1em;background:currentColor;opacity:.22;margin-right:1.1em}
+.module-home,.module-button{font-weight:550;min-height:clamp(36px,5.3dvh,52px);padding:0 .88em;border-radius:99px;gap:.44em;transition:background-color .15s}
+.module-home{margin-left:-.75em}
+:is(.module-home,.module-button):hover{background:var(--bar-wash)}
+.module-button.accent{background:var(--bar-focus);color:var(--bar-paper);padding:0 1.12em}
+.module-button.accent:hover{filter:brightness(1.1)}
+.mini-faces .portrait{width:1.8em;height:1.8em;border:2px solid var(--bar-paper);box-shadow:none}
+.mini-faces .portrait+.portrait{margin-left:-.34em}
+body:is([data-page=draw],[data-page=gallery],[data-page=book]) #root{
+ display:block;position:relative;padding:0;margin:0;max-width:none;
+ height:calc(100dvh - var(--head));min-height:0;outline:none
+}
+#module-frame{display:block;border:0;width:100%;height:100%;margin:0}
+.loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:1em;background:var(--bar-paper);color:var(--bar-ink);z-index:1}
+.my-art{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:18px}
+.my-art button{padding:8px 8px 12px;flex-direction:column;background:white;border-radius:10px;box-shadow:var(--elev)}
+.my-art button:hover{background:var(--sage)}
+.my-art img{height:136px;width:100%;object-fit:contain}
+@media(max-width:1000px),(max-height:520px){
+ body:is([data-page=draw],[data-page=gallery],[data-page=book]){--space:14px;--head:46px}
+ .module-button,.module-home{padding:0 .56em;gap:.28em}
+ .module-heading h1:before{margin-right:.58em}
+ .module-actions,.module-actions>div{gap:3px}
+ .module-button.accent{padding:0 .8em}
+}
+@media(max-width:830px){
+ .module-actions>.module-button:not(:last-child)>.icon{display:none}
+ .module-heading .module-home span{display:none}
+}
+@media(max-width:700px){
+ body[data-page=draw] #top h1{display:none}
+ .module-heading h1:before,.module-actions .icon{display:none}
+ .module-button,.module-home{padding:0 .36em}
+ .mini-faces .portrait{width:1.45em;height:1.45em}
+}
+@media(max-width:535px){
+ .mini-faces{display:none}
+ body:is([data-page=draw],[data-page=gallery],[data-page=book]) #top{font-size:13px;gap:2px}
+}
+
+/* 鉴赏册的每幅画都可直接点进关卡。 */
+.showcase{width:min(100%,1460px);text-align:center}
+.series{display:inline-grid;grid-template-columns:1fr;position:relative;margin-bottom:clamp(34px,7.5svh,100px)}
+.series h2{font-size:clamp(44px,5.25vw,86px);letter-spacing:.035em}
+.progress-tag{position:absolute;left:calc(100% + 1.4em);top:50%;transform:translateY(-50%) rotate(3deg);display:flex;align-items:center;gap:6px;white-space:nowrap;font-family:var(--brush);font-size:1.2em;color:#77502f}
+.progress-tag svg{color:#d79c1e;fill:#ffda6a}
+.act-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:clamp(14px,3.25vw,66px)}
+.act{position:relative;transition:transform .25s}
+.act:hover{transform:translateY(-6px)}
+.play-act{display:flex;flex-direction:column;gap:0;outline-offset:10px}
+.painting{width:100%;position:relative;background:#fffefb;box-shadow:0 2px 3px #80553b22,0 7px 18px #72543a13;align-self:center;transform:rotate(var(--tilt));padding:clamp(7px,1vw,16px);border-radius:3px}
+.painting img,.painting .study{aspect-ratio:1.09/1;width:100%;object-fit:cover}
+.painting i{position:absolute;right:-6px;bottom:-4px;display:grid;place-items:center;width:2.25em;height:2.25em;background:#ffe18b;color:#55391a;border-radius:55% 48% 56% 44%;box-shadow:0 2px 2px #67472922}
+.tape{position:absolute;left:31%;top:-4%;width:38%;height:10%;background:#f2d886ba;transform:rotate(-6deg);clip-path:polygon(1% 0,100% 0,98% 27%,100% 58%,98% 75%,100% 95%,0 100%,1% 72%,0 52%,2% 36%)}
+.play-act small{margin-top:clamp(15px,3.4svh,42px);letter-spacing:.14em;font-size:clamp(13px,1.28vw,20px)}
+.play-act h3{font:400 clamp(20px,2.55vw,44px)/1.24 var(--brush);letter-spacing:.01em;white-space:nowrap;margin:5px -.4em .55em}
+.act-verb{display:inline-flex;gap:8px;align-items:center;padding:.52em 1em;isolation:isolate;position:relative;font:400 clamp(17px,1.65vw,26px)/1.2 var(--brush);color:#fffdf1}
+.act-verb svg{width:.97em;height:.97em}
+.act-verb:before{position:absolute;inset:0;content:"";z-index:-1;background:var(--tone);border-radius:30% 18% 28% 21%/19% 35% 24% 34%}
+.gift-link{margin-top:6px;min-height:36px;font-size:.9rem;color:var(--accent)}
+.additional{display:flex;align-items:center;justify-content:center;margin-top:clamp(12px,4.5svh,46px)}
+@media(max-height:680px){
+ body[data-page=levels]{--head:60px;--space:4.5vw}
+ [data-page=levels] #root{padding-block:8px 12px}
+ .series{margin-bottom:28px}
+ .series h2{font-size:clamp(32px,7vh,52px)}
+ .act-list{max-width:min(100%,196vh);margin:auto}
+ .painting img,.painting .study{aspect-ratio:1.28/1}
+ .play-act small{margin-top:15px}
+ .play-act h3{font-size:clamp(18px,2.42vw,31px);margin-bottom:.45em}
+ .act-verb{font-size:18px}
+ .additional{margin-top:6px}
+}
+@media(max-height:455px){
+ .series{margin-bottom:18px}.series h2{font-size:30px}
+ .act-list{max-width:min(100%,180vh)}
+ .painting{padding:6px}
+ .painting img{aspect-ratio:1.48/1}
+ .play-act small{font-size:12px;margin-top:10px}
+ .play-act h3{font-size:clamp(16px,2.31vw,24px);margin-block:1px 5px}
+ .act-verb{padding:.3em .7em;font-size:16px}
+ .gift-link{font-size:12px;min-height:24px}
+ .additional .textbtn{font-size:13px;min-height:30px}
+}
+
+/* 未配置的关卡没有卡片。一个单元时并排摆放原画与标题，多关时随清单铺开。 */
+.act-list{--tilt:-1.6deg;--tone:#245f5b}
+.act:nth-child(even){--tilt:1.8deg;--tone:#ac4432}
+.act:nth-child(3n){--tone:#345d72}
+.act-list:is([data-count="2"],[data-count="3"]){grid-template-columns:repeat(auto-fit,minmax(180px,25%));justify-content:center}
+.act-list[data-count="1"]{display:block;width:min(84vw,1020px);max-width:100%;margin:auto}
+.act-list[data-count="1"] .play-act{display:grid;grid-template-columns:46% 46%;gap:8%;text-align:left}
+.act-list[data-count="1"] .painting{width:min(100%,49svh);justify-self:end;padding:clamp(10px,1.7vw,25px);transform:rotate(-3deg)}
+.act-list[data-count="1"] .painting :is(img,.study){display:block;aspect-ratio:1;object-fit:contain}
+.act-list[data-count="1"] .play-act h3{margin:.26em 0;font-size:clamp(28px,4.1vw,64px);white-space:normal}
+.act-list[data-count="1"] .play-act small{margin:0;letter-spacing:.04em;font-size:clamp(15px,1.47vw,23px)}
+.act-list[data-count="1"] .act-copy p{max-width:20em;margin:0 0 1.15em;line-height:1.68;font-size:clamp(15px,1.45vw,23px);color:#634f3e}
+.act-list[data-count="1"] .act-verb{font-size:clamp(21px,2.16vw,32px);padding:.55em 1.18em}
+.act-copy small{display:block}
+.act-again{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+.act-list[data-count="1"] .act-again{margin-inline-start:54%;justify-content:start;margin-top:0}
+.act-list:not([data-count="1"]) .act-again{gap:2px;flex-wrap:wrap}
+@media(max-height:480px){
+ .act-list[data-count="1"] .act-copy p{font-size:14px;margin-bottom:10px}
+ .act-list[data-count="1"] .play-act h3{font-size:28px}
+ .act-list[data-count="1"] .act-verb{font-size:18px}
+ .act-list[data-count="1"] .act-again .textbtn{min-height:30px;font-size:15px}
+}
+
+
+/* 自带完整操作栏的正式关卡由组件提供退出菜单。 */
+body[data-page=integrated]{overflow:hidden;height:100dvh;min-height:0}
+body[data-page=integrated] #top{display:none!important}
+body[data-page=integrated] #root{display:block;width:100%;max-width:none;position:relative;height:100dvh;min-height:0;padding:0}
+#starry-frame{display:block;width:100%;height:100%;border:0}
+.act-list[data-count="2"]{grid-template-columns:repeat(2,minmax(0,min(34vw,43vh,480px)));gap:clamp(30px,7vw,140px)}
+.act-list[data-count="2"] .painting :is(img,.study){object-fit:contain;aspect-ratio:1.24;display:block;width:100%}
+.act-list[data-count="2"] .play-act h3{margin-block:.18em .45em}
+body[data-page=levels] .play-act .painting img{position:static}
+@media(max-height:530px){
+ .act-list[data-count="2"]{grid-template-columns:repeat(2,minmax(0,42vh));gap:12vw}
+ .act-list[data-count="2"] .play-act .painting :is(.study,img){aspect-ratio:1.42}
+}
+
+
+#root:focus{outline:none}
+body[data-page=levels] #root:has(.act-again){padding-block:5px 10px}
+.act-list[data-count="2"] .act-copy{width:max-content;max-width:calc(100% + 5vw)}
+@media(orientation:landscape) and (max-height:540px){
+ .act-list[data-count="2"] .act-copy small{letter-spacing:.03em;font-size:12px;white-space:nowrap}
+ .act-list[data-count="2"] .act-again{margin-top:4px;gap:0;flex-wrap:nowrap}
+ body[data-page=levels] .act-again .textbtn{font-size:14px;padding:3px;min-height:26px;white-space:nowrap}
+ body[data-page=levels] .act-again .textbtn svg{display:none}
+}
+@media(orientation:landscape) and (max-height:400px){
+ .act-list[data-count="2"]:has(.act-again) .painting{width:92%}
+ .showcase:has(.act-again) .series{margin-bottom:13px}
+ .showcase:has(.act-again) .series h2{font-size:26px}
+}
+

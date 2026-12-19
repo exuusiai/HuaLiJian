@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星月夜 · 小小美术馆</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="layout.css">
+</head>
+<body>
+<div id="app">
+ <header>
+   <button id="exitMenu" class="outline" aria-haspopup="dialog" aria-label="退出菜单" title="退出菜单">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>菜单</span>
+   </button>
+   <ol class="track" aria-label="关卡进度"><li><b>1</b>描线条</li><li><b>2</b>点星光</li><li><b>3</b>涂小镇</li></ol>
+   <nav aria-label="画作工具">
+    <button id="original" aria-label="看原画" title="看原画"></button>
+    <button id="reset" aria-label="重新开始" title="重新开始"></button>
+    <button id="sound" class="round" title="提示音" aria-label="提示音"></button>
+   </nav>
+ </header>
+ <main>
+   <figure>
+    <div id="artwork">
+     <div id="board" aria-label="星月夜互动画布" tabindex="0" role="group">
+      <canvas id="picture" width="1800" height="1426"></canvas>
+      <canvas id="ink" width="1500" height="1188"></canvas>
+      <svg viewBox="0 0 1000 792" id="guides" aria-hidden="true"></svg>
+      <div id="targets"></div>
+      <svg viewBox="0 0 1000 792" id="effects" aria-hidden="true"></svg>
+      <div id="toast" role="status" hidden></div>
+     </div>
+    </div>
+    <figcaption id="caption">梵高《星月夜》 · 1889</figcaption>
+   </figure>
+   <aside>
+    <div class="profile"><img class="portrait" alt="梵高" id="painter"><h2 class="heading">梵高</h2></div>
+    <div id="chat" aria-live="polite" aria-atomic="true"><p id="ask"></p><p id="reply"></p></div>
+    <div id="control"></div>
+   </aside>
+ </main>
+</div>
+<dialog id="exit" aria-labelledby="exitHeading">
+ <h2 id="exitHeading">先休息一下？</h2>
+ <p id="progress-note">这次画到的地方会留在这里。</p>
+ <div class="exit-actions">
+  <button class="main" id="stay">继续画</button>
+  <button class="outline" id="choose">返回选关</button>
+  <button class="outline" id="toRoom">回卧室</button>
+ </div>
+</dialog>
+<dialog id="viewer" aria-labelledby="viewTitle">
+ <div class="titlebar"><h2 id="viewTitle">梵高《星月夜》</h2><button class="round" aria-label="关闭" id="closeView"></button></div>
+ <img id="painting" alt="梵高《星月夜》">
+ <p id="source">文森特·梵高，1889 年，布面油画，纽约现代艺术博物馆藏。</p>
+</dialog>
+<dialog id="restart" aria-labelledby="resetHeading"><h2 id="resetHeading">再画一幅星月夜？</h2>
+ <p>这幅画的进度会清空。已收进绘本或挂到展厅的作品会保留。</p>
+ <div class="actions"><button class="outline" id="cancel">接着画</button><button class="main" id="confirm">重新开始</button></div>
+</dialog>
+<img hidden id="texture" alt="">
+<script src="scene.js"></script>
+</body></html>

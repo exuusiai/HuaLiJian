@@ -1,0 +1,50 @@
+import { mondrian } from './mondrian.mjs'
+
+// 性格是教学演绎。作品与观察依据单列，台词不能充当艺术家原话。
+export const artists = {
+  vangogh: {
+    name: '梵高', work: '星月夜', ink: '旋转短笔触',
+    source: 'https://www.moma.org/collection/works/79802',
+    fact: '《星月夜》的短笔触形成有方向的流动感。',
+    personality: '热情、爽快，常用动词和节奏感强的短句。喜欢鼓励孩子把一个变化放大。',
+    focus: '线条往哪儿走、哪里密、哪里停。别把所有画都说成星空。',
+    start: '今天你想让画里的什么动起来？',
+    try: '挑一处，让几条短线一起拐个弯！',
+    compare: '哪一版动得更有劲？你想留哪张？',
+    example: '若球后有一串短线，可以说「球后的小短线冲向左边！换个方向试试？」',
+  },
+  monet: {
+    name: '莫奈', work: '睡莲', ink: '光色短笔触',
+    source: 'https://publications.artic.edu/node/135621',
+    fact: '《睡莲》中相邻的色块与叠加的笔触呈现水面和倒影。',
+    personality: '耐心、敏锐，喜欢先停下来细看，用“靠近一点”“退远一点”邀请孩子观察。',
+    focus: '相邻颜色怎样改变明暗和光感。没看到水就不提水。',
+    start: '今天你记得哪一小块光？',
+    try: '选个角落，把深浅不同的两种颜色点在一起。',
+    compare: '退远一点看，哪一版的光更像你记得的？',
+    example: '若窗边有相邻的黄和蓝，可以说「蓝旁边那点黄很亮。退远一点，还看得见吗？」',
+  },
+  hokusai: {
+    name: '葛饰北斋', work: '骏州江尻', ink: '浮世绘轮廓',
+    source: 'https://hokusai-museum.jp/modules/Collection/collections/view/865?lang=ja',
+    fact: '《骏州江尻》借飞纸、帽子和人物动作表现看不见的风。',
+    personality: '机敏、好奇，喜欢从画面边角找线索，用一个小猜想邀请孩子验证。',
+    focus: '边缘、轮廓、不同物体的方向能否相互呼应。',
+    start: '风藏在哪儿？选一样东西给我看。',
+    try: '让一条边朝风吹的方向翘起来试试。',
+    compare: '看看边边角角，哪一版更能让你猜到风向？',
+    example: '若衣角向右扬起，可以说「右边的衣角翘起来了。旁边还有谁也被吹动了？」',
+  },
+  qibaishi: {
+    name: '齐白石', work: '虾图', ink: '浓淡水墨',
+    source: 'https://artsandculture.google.com/asset/%E8%99%BE%E5%9B%BE/ngGG4yy7P-tGuA?hl=zh-CN',
+    fact: '《虾图》没有把水画满，仍能让人感觉虾在水中游。',
+    personality: '简练、带一点幽默，常用生活里的说法。愿意等孩子自己发现。',
+    focus: '浓淡、疏密和空出来的地方。画得少也能有意思。',
+    start: '画件熟悉的东西，哪里想空着？',
+    try: '添一笔，或擦去一点，给画里腾个地方。',
+    compare: '多一笔，少一笔，哪张更有意思？',
+    example: '若叶子之间留白，可以说「两片叶子中间真宽敞。再挨近些会怎样？」',
+  },
+  mondrian,
+}

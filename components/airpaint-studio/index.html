@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141416">
+<title>空中画室 · Air Paint</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body class="welcome">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-shot" viewBox="0 0 24 24"><path d="M8 5.8 9.2 3.6q.4-.6 1.2-.6h3.2q.8 0 1.2.6L16 5.8h3.7q2.3 0 2.3 2.4v10q0 2.4-2.3 2.4H4.3Q2 20.6 2 18.2v-10q0-2.4 2.3-2.4z"/><circle cx="12" cy="13" r="4.1"/></symbol>
+ <symbol id="i-thumb" viewBox="0 0 24 24"><path d="M7.5 10.5 11 5.7l.8-3.8q3.4-.1 3.4 3.8l-.5 3.2h4.7a2.3 2.3 0 0 1 2.2 2.8l-2 7.5q-.5 1.8-2.5 1.8h-7l-2.6-1zM3 10h4.5v11H3q-1 0-1-1v-9q0-1 1-1Z"/></symbol>
+ <symbol id="i-camera" viewBox="0 0 24 24"><rect x="2.2" y="5.3" width="13.5" height="13.4" rx="3"/><path d="M16 10l5-3.1q.8-.5.8.5v9.2q0 1-.8.5L16 14"/></symbol>
+ <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="5.2" y="1.9" width="13.6" height="20.2" rx="6.8"/><path d="M12 6v3.2"/></symbol>
+ <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 2.7v12m-5-5 5 5 5-5M3.4 15v3.5A2.5 2.5 0 0 0 6 21h12a2.5 2.5 0 0 0 2.6-2.5V15"/></symbol>
+ <symbol id="i-full" viewBox="0 0 24 24"><path d="M9 3.5H5a1.5 1.5 0 0 0-1.5 1.5v4M15 3.5h4A1.5 1.5 0 0 1 20.5 5v4M9 20.5H5A1.5 1.5 0 0 1 3.5 19v-4M15 20.5h4a1.5 1.5 0 0 0 1.5-1.5v-4"/></symbol>
+ <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M3 9h6V3M15 3v6h6M3 15h6v6M15 21v-6h6"/></symbol>
+ <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8.2 12V4.9a1.65 1.65 0 0 1 3.3 0v5.3-7a1.65 1.65 0 1 1 3.3 0v7-5.8a1.65 1.65 0 1 1 3.3 0V11 7.5a1.65 1.65 0 1 1 3.3 0v6.8a7.9 7.9 0 0 1-7.9 7.9c-2.7 0-4.6-1-6.1-3.1L2.8 12c-1.1-1.9 1.1-3.7 2.7-2l2.7 3.1Z"/></symbol>
+ <symbol id="i-starry" viewBox="0 0 24 24"><path d="M2 12c3-4 6-4 10-1s7 3 10-1M2 17c3-4 6-4 10-1s7 3 10-1" stroke-dasharray="4 3"/><path d="m16.5 2 .9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="currentColor" stroke-width="1"/></symbol>
+ <symbol id="i-pen" viewBox="0 0 24 24"><path d="M9.5 13.3C11.4 9.8 16.6 4 20 2.5c1.4-.6 2.1.1 1.5 1.5-1.6 3.6-7.1 9-10.3 10.9"/><path d="M11.6 16.3c-.3 3.6-5.2 5.8-9.7 4.8 2.8-1.7 1.4-5.6 4.3-7.7 2.3-1.7 5.6 0 5.4 2.9Z"/></symbol>
+ <symbol id="i-eraser" viewBox="0 0 24 24"><path d="m3.6 12.1 8.6-8.6a2.4 2.4 0 0 1 3.5 0l5 5a2.4 2.4 0 0 1 0 3.4l-8.8 8.7H8.4l-4.8-5a2.4 2.4 0 0 1 0-3.5Zm3.2-3L15 17.4M11.5 20.6h10"/></symbol>
+ <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 4.5 3.5 10 9 15.5M4 10h10.7c4 0 6.2 2.6 6.2 5.6 0 1.6-.5 3-1.5 4.1"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3.8 6.2h16.4M9 6V3.8q0-1 1-1h4q1 0 1 1V6M5.6 6.4l.9 13q.1 1.9 2.1 1.9h6.8q2 0 2.1-1.9l.9-13M10 10.2l.3 7M14 10.2l-.3 7"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5.5 12h13M12 5.5v13"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1.8 12s3-7 10.2-7 10.2 7 10.2 7-3 7-10.2 7S1.8 12 1.8 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+ <symbol id="i-off" viewBox="0 0 24 24"><path d="M2 2l20 20M9 5.4Q18 3 22 12q-.6 2-3 4M5.5 7.5Q3 9 2 12q5 10 14 6M9.3 10q-1.6 5.7 4.8 5"/></symbol>
+ <symbol id="i-joint" viewBox="0 0 24 24"><circle cx="5" cy="16" r="2.6"/><circle cx="11" cy="5" r="2.6"/><circle cx="19" cy="14" r="2.6"/><path d="m6.2 13.7 3.5-6.4m3.1-.3 4.5 5.2M7.6 16l8.7-1.6"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8Z"/></symbol>
+ <symbol id="i-point" viewBox="0 0 24 24"><path d="M9 14V3.9C9 1 12.7 1 12.7 4v6c.4-2 3.4-1.6 3.4.5.4-1.4 3.2-1.1 3.2 1 1-1.6 3-.4 3 1.2v2.2c0 5.5-3.8 7.5-8.3 7.5-3.3 0-5.1-.4-7-3L3.2 14c-1.3-2 1.1-3.6 2.8-2l3 3"/></symbol>
+ <symbol id="i-peace" viewBox="0 0 24 24"><path d="M7.8 13.7 4.9 4.5C4 1.9 7.2.8 8 3l3.2 8 3.3-8.3c.9-2.4 4-1.2 3.4 1.2L16 10.5c1-.9 3-.4 3.3 1.3 1.5-.6 2.8.6 2.6 2.3l-.5 3c-.7 3.6-3 5.3-7.6 5.3-3.8 0-5.9-1.1-7.7-3.7l-3-4.4c-1.4-2.3 1.2-4 3-2.1l3 3m5.4-4.4-1 2.4c-1.1 2.6 2.3 4.1 3.5 1.8l2-3.4"/></symbol>
+ <symbol id="i-fist" viewBox="0 0 24 24"><path d="M5.3 12V8.3c0-2.6 3.8-2.7 3.8 0V11 6.8c0-2.7 3.9-2.8 3.9-.1V11 7.7c0-2.8 3.9-2.8 3.9 0v3.9V9.5c0-2.7 3.9-2.7 3.9.1v5.5c0 5-3 6.9-8.2 6.9-6.8 0-9.5-3.8-9.5-8.7 0-2.7 1.9-2.1 4-2.1h3.4c1.7 0 1.9 3.5-1.1 3.5H7.5"/></symbol>
+</svg>
+<main id="stage" aria-label="绘画区">
+ <video id="feed" muted autoplay playsinline disablepictureinpicture></video>
+ <canvas id="paper" aria-label="按住鼠标左键或用手指拖动绘画"></canvas>
+ <canvas id="overlay" aria-hidden="true"></canvas>
+ <div id="cursor"></div>
+</main>
+<header>
+ <nav id="brushes" aria-label="笔刷">
+  <div id="brushList"></div>
+  <button id="moreBrushes" aria-label="浏览更多笔刷" data-air hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+ </nav>
+ <div class="right">
+  <button id="help" class="top" aria-label="手势指南"><svg><use href="#i-hand"/></svg><span>手势指南</span></button>
+  <button id="full" class="round" aria-label="全屏" data-tip="全屏 (F)"><svg><use href="#i-full"/></svg></button>
+  <a id="snap" role="button" href="#" download draggable="false" class="top" aria-label="截图保存" data-tip="截图保存 (S) · 也可以竖起大拇指保持 1 秒"><svg><use href="#i-shot"/></svg><span>截图</span></a>
+  <button id="save" class="white top" aria-label="保存作品"><svg><use href="#i-save"/></svg><span>保存作品</span></button>
+ </div>
+</header>
+<section id="intro" aria-label="开始绘画">
+ <h1>用手指在空中画画</h1>
+ <div class="start">
+  <button class="primary" id="start"><svg><use href="#i-camera"/></svg>开启摄像头</button>
+  <button class="alternate" id="manual"><svg><use href="#i-mouse"/></svg><span>鼠标绘画</span></button>
+ </div>
+</section>
+<nav class="dock" aria-label="绘画工具">
+ <div class="group tools">
+  <button class="square" id="eraser" data-tip="橡皮擦 (E)" aria-pressed="false" aria-label="橡皮擦" data-air><svg><use href="#i-eraser"/></svg></button>
+ </div>
+ <i class="divider"></i>
+ <div class="group" id="palette" aria-label="颜色">
+  <button id="mix" aria-label="自定义颜色" data-tip="自定义颜色"><svg><use href="#i-plus"/></svg></button>
+  <input type="color" id="picker" value="#ff762e" aria-label="选择其他颜色" tabindex="-1">
+ </div>
+ <i class="divider"></i>
+ <div class="group size">
+  <span id="sizeDot"></span>
+  <input type="range" min="2" max="80" value="18" id="size" aria-label="笔触粗细" data-tip="笔触粗细" data-air>
+  <output for="size" id="sizeNum">18</output>
+ </div>
+ <i class="divider"></i>
+ <div class="group history">
+  <button class="square" id="undo" data-tip="撤销 (⌘/Ctrl + Z)" aria-label="撤销" data-air disabled><svg><use href="#i-undo"/></svg></button>
+  <button class="square" id="redo" data-tip="重做 (⌘/Ctrl + Shift + Z)" aria-label="重做" data-air disabled><svg style="transform:scaleX(-1)"><use href="#i-undo"/></svg></button>
+  <button class="square" id="clear" aria-label="清空画布" data-tip="清空画布" disabled><svg><use href="#i-trash"/></svg></button>
+ </div>
+</nav>
+<aside id="mode" aria-label="输入方式">
+ <button class="mini" id="camera"><svg><use href="#i-camera"/></svg><span>开启摄像头</span></button>
+ <div id="liveControls">
+  <i class="divider"></i>
+  <button class="square" id="skeleton" aria-pressed="true" data-tip="隐藏手部骨骼" aria-label="隐藏手部骨骼"><svg><use href="#i-joint"/></svg></button>
+  <button class="square" id="hideVideo" aria-pressed="true" aria-label="显示摄像头背景" data-tip="显示摄像头背景"><svg><use href="#i-eye"/></svg></button>
+  <button class="square" id="pause" aria-label="暂停手势" data-tip="暂停手势 (空格)"><svg><use href="#i-pause"/></svg></button>
+ </div>
+</aside>
+<div id="status" aria-live="polite"><i></i><span>请将手放入画面</span></div>
+<div id="tip" role="tooltip" hidden></div>
+<div id="toast" role="status"></div>
+<section id="countdown" aria-live="assertive" hidden>
+ <div id="countShell">
+  <div id="count">3</div>
+  <strong>即将截图，可以放下手了</strong>
+  <button id="cancelShot">取消截图</button>
+ </div>
+</section>
+<aside id="receipt" hidden>
+ <button id="lastShot" data-tip="查看最近截图" aria-label="查看最近截图"><img id="lastThumb" alt=""><span>查看截图</span></button>
+ <button id="dismissShot" data-tip="移除最近截图" aria-label="移除最近截图"><svg><use href="#i-close"/></svg></button>
+</aside>
+<div id="flash" hidden></div>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+ <div class="dialogTop"><h2 id="dialogTitle"></h2><button class="round" id="close" data-tip="关闭" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+ <div id="details"></div>
+ <div id="actions"></div>
+</dialog>
+<script type="module" src="app.js?v=4"></script>
+</body>
+</html>

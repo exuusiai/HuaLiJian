@@ -1,0 +1,13 @@
+# Preserve bytes used by the asset packer on all platforms.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.woff2 binary
+*.wasm binary
+*.command text eol=lf
+components/airpaint-studio/hand-worker.js -diff linguist-vendored
+components/little-picturebook-studio/index.html -diff
+src/web/starry/media.js -diff linguist-generated
+**/package-lock.json linguist-generated

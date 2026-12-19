@@ -1,0 +1,15 @@
+function signal(p,w,h,m,map){
+ const n=w*h,d=new Uint8Array(n),hist=new Uint32Array(256);
+ for(let i=0,k=0,j=0;i<n;i++,k+=4,j+=3){
+  const r=p[k],g=p[k+1],b=p[k+2],a=p[k+3];
+  const lum=.25*(r+2*g+b),dl=map[j]-lum,du=r-g-map[j+1],dv=b-g-map[j+2];
+  const chrom=max(0,du,dv)-min(0,du,dv);
+  d[i]=m.alpha?a:min(255,max(chrom*1.34,(m.light?dl:-dl)*.88)*a/255);
+  hist[d[i]]++
+ }
+ let q=0,sum=0;while(q<255&&(sum+=hist[q])<n*.30)q++;
+ const th=m.alpha?68:bound(2.5*q+5,17,39);
+ return {d,th}
+}
+// Recover a straight or slightly tilted edge of the paper when the photograph
+// includes a table. A long edge with stable endpoints is required.
