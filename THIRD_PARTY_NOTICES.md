@@ -1,6 +1,6 @@
 # 代码、素材和工具来源
 
-[画里见](README.md)的团队原创部分按根目录的 [MIT 许可证](LICENSE)发布。外部作品、模型、字体和依赖各自保留原有权利与许可。
+[感见 SenseSee](README.md)的团队原创部分按根目录的 [MIT 许可证](LICENSE)发布。外部作品、模型、字体和依赖各自保留原有权利与许可。
 
 ## 团队完成的工作
 
@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | 标题字 Ma Shan Zheng | [字体文件](src/web/assets/title.woff2)，取自 `@fontsource/ma-shan-zheng` | © 2018 The MaShanZheng Project Authors，[SIL OFL 1.1](src/web/assets/OFL.txt) |
 | 星月夜 | 文森特·梵高，1889 年。随团队提供的关卡引入，见 [关卡媒体](src/web/starry/media.js)和[馆藏资料](https://www.moma.org/collection/works/79802) | 馆藏链接用于识别原作。团队的代码许可不改变原画及其复制图像的权利归属。 |
-| 插画、头像和示例作品 | [封面](cover.png)、[卧室](src/web/assets/bedroom.png)、[艺术家头像](src/web/assets/portraits/)及三个组件内的示例 | 团队提供。封面与卧室插画保留了 OpenAI GPT-Image 的内容来源标记。 |
+| 插画、头像和示例作品 | [封面](cover.png)、[卧室](src/web/assets/bedroom.png)、[艺术家头像](src/web/assets/portraits/)及三个组件内的示例 | 团队提供。封面为感见 SenseSee 的参赛海报，卧室插画保留了 OpenAI GPT-Image 的内容来源标记。 |
 | Preact 10.29.8 | 漫游画廊界面，© 2015-present Jason Miller | [MIT 原文](licenses/Preact-MIT.txt) |
 | fflate 0.8.2 | 组件离线资源解压，© 2023 Arjun Barrett | [MIT 原文](licenses/fflate-MIT.txt) |
 | TensorFlow.js、手势检测与 WebAssembly 后端 | [手势工作线程](components/airpaint-studio/hand-worker.js)内含 [TensorFlow.js](https://github.com/tensorflow/tfjs) 与 [hand-pose-detection](https://github.com/tensorflow/tfjs-models/tree/master/hand-pose-detection) 的打包代码 | 保留文件中 Google 与 TensorFlow Authors 的版权声明，附 [Apache 2.0](licenses/Apache-2.0.txt) |

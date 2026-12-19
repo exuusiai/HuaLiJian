@@ -1,6 +1,6 @@
 # 维护两个公开仓库
 
-[GitHub](https://github.com/exuusiai/HuaLiJian) 和 [Gitee](https://gitee.com/Adnachiel409/HuaLiJian) 的默认分支均使用 `main`。评审核对版本时，保留完整提交号。两个平台独立提交同一份文件会产生不同的提交号，请先在一处提交，再同步这一次提交。
+[GitHub](https://github.com/exuusiai/Ganjian) 和 [Gitee](https://gitee.com/Adnachiel409/SenseSee) 的默认分支均使用 `main`。评审核对版本时，保留完整提交号。两个平台独立提交同一份文件会产生不同的提交号，请先在一处提交，再同步这一次提交。
 
 ## 发布前
 
@@ -11,7 +11,7 @@
 
 ## 同步一个版本
 
-在本地 `main` 上运行 `git remote -v`。从 GitHub 克隆时，`origin` 指向 GitHub。若缺少第二个远程，可以运行 `git remote add gitee https://gitee.com/Adnachiel409/HuaLiJian.git`。从 Gitee 克隆时先核对远程名和地址，避免重复配置。
+在本地 `main` 上运行 `git remote -v`。从 GitHub 克隆时，`origin` 指向 GitHub。若缺少第二个远程，可以运行 `git remote add gitee https://gitee.com/Adnachiel409/SenseSee.git`。从 Gitee 克隆时先核对远程名和地址，避免重复配置。
 
 ```sh
 git push origin main
