@@ -4,6 +4,10 @@
 
 **BayHack 2026 大湾区黑客松 · 软件赛道 · 教育发展 · E10**
 
+**参赛终版**　[单文件演示](index.html) · [两分钟路演 PDF](deck.pdf)
+
+下载仓库根目录的 `index.html`，使用桌面版 Chrome 或 Edge 横屏打开即可体验。下方源码构建说明适用于开发版。
+
 [Gitee 参赛仓库](https://gitee.com/Adnachiel409/SenseSee) · [GitHub 镜像](https://github.com/exuusiai/Ganjian) · [快速验收](docs/review.md) · [功能地图](.agents/skills/verify-museum/references/features/README.md) · [代码来源与第三方许可](THIRD_PARTY_NOTICES.md) · [MIT](LICENSE)
 
 > 「AI，你能帮我画几幅不同的夜晚吗？」
