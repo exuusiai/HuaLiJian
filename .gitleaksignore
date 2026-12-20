@@ -1,0 +1,3 @@
+# Verified false positives: random Base64 bytes inside MediaPipe WASM/model binary at offset ~4.28MB
+deploy/sensesee-web/modules/air.js:google-gemini-api-key:2
+deploy/showcase/demo/air-studio.html:google-gemini-api-key:126

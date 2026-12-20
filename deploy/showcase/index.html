@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>感见 SenseSee｜AI 画了六个夜晚，第七个留给孩子</title>
+  <meta name="description" content="感见 SenseSee 是一款面向 8–12 岁儿童及家庭的互动美育应用。跟着梵高的笔触走进《星月夜》，用指尖在空中画画，办一场自己的虚拟画展，把画变成会动的亲子绘本。BayHack 2026 教育发展 · E10 展位。" />
+  <meta property="og:title" content="感见 SenseSee｜AI 画了六个夜晚，第七个留给孩子" />
+  <meta property="og:description" content="Feel first, then see. 感受美，创造美，留住美。BayHack 2026 大湾区黑客松 · 教育发展 · 展位 E10。" />
+  <meta property="og:image" content="assets/og-cover.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <!-- 顶部导航 -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" aria-label="感见 SenseSee 首页">
+        <span class="brand-mark">感见</span>
+        <span class="brand-sub">SenseSee</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#six-nights">六个夜晚</a>
+        <a href="#features">六大体验</a>
+        <a href="#style-lab">画风对比</a>
+        <a href="#philosophy">美育理念</a>
+        <a href="#tech-privacy">端侧技术</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://gitee.com/Adnachiel409/SenseSee" target="_blank" rel="noopener noreferrer">
+          开源仓库
+        </a>
+        <button type="button" class="btn btn-primary btn-sm" data-open-dialog="demoDialog">
+          观看演示
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 首屏 Hero：暖纸绘本视觉 + 第七个夜晚可互动星夜画布 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="watercolor-wash wash-1" aria-hidden="true"></div>
+      <div class="watercolor-wash wash-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="event-pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span>BayHack 2026 大湾区黑客松 · 软件赛道 · 教育发展 · 展位 E10</span>
+          </div>
+
+          <img
+            src="assets/brand.png"
+            alt="感见 SenseSee — Feel first, then see. 感受美 遇见美"
+            class="hero-brand-art"
+            width="620"
+            height="245"
+            fetchpriority="high"
+          />
+
+          <h1 id="hero-title" class="hero-headline">
+            AI 画了六个夜晚，<br />
+            <span class="headline-accent">第七个留给孩子</span>
+          </h1>
+
+          <p class="hero-lead">
+            当 AI 几秒钟就能生成一幅画，孩子还需要怎样的美育？<br />
+            <strong>感见 SenseSee</strong> 是一座为 <strong>8–12 岁儿童与家庭</strong> 打造的互动美术馆——先跟着梵高的笔触感受风怎么吹，再把画笔交给孩子，把每一幅画留给时光。
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary btn-lg" data-open-dialog="demoDialog">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+              观看 2 分钟路演演示
+            </button>
+            <a class="btn btn-secondary btn-lg" href="https://sensesee.site" target="_blank" rel="noopener noreferrer">
+              在线体验小小美术馆
+            </a>
+            <a class="btn btn-ghost btn-lg" href="https://gitee.com/Adnachiel409/SenseSee" target="_blank" rel="noopener noreferrer">
+              Gitee 源码
+            </a>
+          </div>
+
+          <ul class="hero-metrics" aria-label="项目亮点概览">
+            <li><strong>6 大场景</strong><span>卧室出发的完整美育闭环</span></li>
+            <li><strong>18 位艺术家</strong><span>虚拟评审团与笔刷收藏</span></li>
+            <li><strong>100% 端侧</strong><span>手势识别本地运行 · 零密钥</span></li>
+          </ul>
+        </div>
+
+        <!-- 首屏交互核心：第七个夜晚互动星夜画布 -->
+        <div class="hero-canvas-card" aria-label="互动体验：在第七个夜晚画一阵风">
+          <div class="canvas-card-header">
+            <div>
+              <span class="canvas-eyebrow">现场试玩 · 第七个夜晚</span>
+              <h2 class="canvas-title">用鼠标或手指，在夜空里画一阵风</h2>
+            </div>
+            <button type="button" class="btn-icon-text" id="toggleStarMotion" title="暂停或恢复星光闪烁">
+              暂停星光
+            </button>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="seventhNightCanvas" width="760" height="520" aria-label="第七个夜晚星夜互动画布"></canvas>
+            <div class="canvas-hint" id="canvasHint" aria-hidden="true">
+              按住拖动，沿着夜空划出梵高式的星光旋涡 ✨
+            </div>
+          </div>
+
+          <div class="canvas-toolbar" role="toolbar" aria-label="星夜画笔工具">
+            <div class="brush-group" role="group" aria-label="选择笔刷">
+              <button type="button" class="brush-btn is-active" data-brush="wind">
+                <span class="swatch swatch-wind" aria-hidden="true"></span>星夜旋风
+              </button>
+              <button type="button" class="brush-btn" data-brush="star">
+                <span class="swatch swatch-star" aria-hidden="true"></span>点亮星芒
+              </button>
+              <button type="button" class="brush-btn" data-brush="window">
+                <span class="swatch swatch-window" aria-hidden="true"></span>暖色窗灯
+              </button>
+            </div>
+            <div class="canvas-actions">
+              <button type="button" class="tool-btn" id="clearCanvasBtn">重画</button>
+              <button type="button" class="tool-btn tool-btn-accent" id="saveCanvasBtn">保存夜晚</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 序章：AI 画的六个夜晚 -->
+    <section class="section section-nights reveal-on-scroll" id="six-nights" aria-labelledby="nights-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">STORY · 缘起</span>
+          <h2 id="nights-title" class="section-title">「AI，你能帮我画几幅不同的夜晚吗？」</h2>
+          <p class="section-desc">
+            屏幕上很快出现了六个夜晚——雪山下的红帐篷、弯月上的梦境、粉色云海里的鲸。点击任意一幅看看，然后问问自己：
+            <strong>你会选哪一幅？能说说为什么喜欢它吗？</strong>
+          </p>
+        </div>
+
+        <div class="nights-strip" role="list" aria-label="AI 生成的六个夜晚">
+          <button type="button" class="night-card is-selected" data-night="0" role="listitem">
+            <img src="assets/nights/night1.jpg" alt="第一个夜晚：星空与雪山下的红色帐篷" width="360" height="240" loading="lazy" />
+            <span class="night-label">夜晚 01 · 雪山暖帐</span>
+          </button>
+          <button type="button" class="night-card" data-night="1" role="listitem">
+            <img src="assets/nights/night2.jpg" alt="第二个夜晚：粉色云海里游过的蓝鲸" width="360" height="240" loading="lazy" />
+            <span class="night-label">夜晚 02 · 粉云游鲸</span>
+          </button>
+          <button type="button" class="night-card" data-night="2" role="listitem">
+            <img src="assets/nights/night3.jpg" alt="第三个夜晚：奇幻森林里的白兔与夜色" width="360" height="240" loading="lazy" />
+            <span class="night-label">夜晚 03 · 森林奇遇</span>
+          </button>
+          <button type="button" class="night-card" data-night="3" role="listitem">
+            <img src="assets/nights/night4.jpg" alt="第四个夜晚：红月与薄雾江面上的仙鹤" width="360" height="240" loading="lazy" />
+            <span class="night-label">夜晚 04 · 雾江飞鹤</span>
+          </button>
+          <button type="button" class="night-card" data-night="4" role="listitem">
+            <img src="assets/nights/night5.jpg" alt="第五个夜晚：坐在弯弯月亮上的小女孩" width="360" height="240" loading="lazy" />
+            <span class="night-label">夜晚 05 · 弯月栖梦</span>
+          </button>
+          <button type="button" class="night-card" data-night="5" role="listitem">
+            <img src="assets/nights/night6.jpg" alt="第六个夜晚：满月下亮着暖灯的海湾小镇" width="360" height="240" loading="lazy" />
+            <span class="night-label">夜晚 06 · 灯火海湾</span>
+          </button>
+        </div>
+
+        <div class="night-reflection" aria-live="polite">
+          <div class="reflection-quote">
+            <span class="reflection-badge" id="nightBadge">夜晚 01 · 雪山暖帐</span>
+            <p id="nightPromptText">冷蓝色的雪山夜空里，一顶发着暖黄光的红帐篷最先抓住了眼睛——你能说出，是色彩的对比，还是故事感打动了你吗？</p>
+          </div>
+          <a href="#top" class="btn btn-secondary btn-sm">去首屏画第七个夜晚 ↑</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 核心产品矩阵：6 大体验 Bento Grid -->
+    <section class="section section-bento" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">EXPERIENCE · 从一间卧室出发</span>
+          <h2 id="features-title" class="section-title">从看一幅画，到办一场自己的画展</h2>
+          <p class="section-desc">
+            打开「小小美术馆」，你会来到一间温暖的手绘卧室。点一下床、收藏箱、画架、墙上的画框或地上的绘本，开启「感受美 → 创造美 → 留住美」的六步旅程。
+          </p>
+        </div>
+
+        <!-- 卧室全景导览卡 -->
+        <article class="bedroom-banner reveal-on-scroll">
+          <div class="bedroom-media">
+            <img src="assets/home.jpg" alt="小小美术馆手绘卧室主界面，包含鉴赏、创作、收藏、展厅、绘本五个互动入口" width="1280" height="720" loading="lazy" />
+          </div>
+          <div class="bedroom-meta">
+            <span class="meta-tag">主场景 · 互动卧室</span>
+            <h3>把所有美育入口，藏进孩子最熟悉的小房间</h3>
+            <p>
+              没有复杂的软件菜单。床上是名画鉴赏，床边画架通向空中画室，木箱里装着解锁的艺术家笔刷，墙上挂着自己的画展，地毯上摊开着全家共读的动态绘本。
+            </p>
+          </div>
+        </article>
+
+        <!-- 6 大功能 Bento Grid -->
+        <div class="bento-grid">
+          <!-- 01 沉浸式名画鉴赏 (宽卡) -->
+          <article class="bento-card bento-span-7 reveal-on-scroll">
+            <div class="bento-body">
+              <div class="card-num-row">
+                <span class="card-num">01</span>
+                <span class="card-place">床 · 沉浸式名画鉴赏</span>
+              </div>
+              <h3>和梵高一起，逐笔点亮《星月夜》</h3>
+              <p>
+                沿着天空的旋涡描出五阵风，点亮三颗星和一弯月，再亲手为远山、小镇与窗灯配色。通关后听虚拟「梵高」讲画里的故事，把星夜笔刷带进画室。
+              </p>
+              <div class="mini-steps">
+                <span>① 描线条 · 找风的方向</span>
+                <span>② 点星月 · 感受冷暖光</span>
+                <span>③ 涂小镇 · 搭配窗灯色彩</span>
+              </div>
+            </div>
+            <div class="bento-media media-framed">
+              <img src="assets/starry-painting.jpg" alt="梵高《星月夜》鉴赏关卡画面" width="960" height="750" loading="lazy" />
+            </div>
+          </article>
+
+          <!-- 02 收藏箱与 18 位艺术家 (窄卡) -->
+          <article class="bento-card bento-span-5 bento-warm reveal-on-scroll">
+            <div class="bento-body">
+              <div class="card-num-row">
+                <span class="card-num">02</span>
+                <span class="card-place">收藏箱 · 艺术家评审团与笔刷</span>
+              </div>
+              <h3>18 位艺术大师与专属笔刷</h3>
+              <p>
+                首次通关即可解锁梵高、星夜笔刷，以及星芒、弯月、旋风三种素材印章。轻点一下画出星星，拖动笔尖就能画出一阵风。
+              </p>
+            </div>
+            <div class="artists-showcase">
+              <div class="vangogh-spotlight">
+                <img src="assets/vangogh.webp" alt="虚拟艺术家梵高卡通头像" width="120" height="120" loading="lazy" />
+                <div>
+                  <strong>文森特 · 梵高</strong>
+                  <span>已解锁 · 星夜笔刷 / 语音讲述</span>
+                </div>
+              </div>
+
+              <div class="unlocked-rewards" aria-label="通关解锁素材">
+                <span class="reward-chip">🖌️ 星夜笔刷</span>
+                <span class="reward-chip">✨ 星芒印章</span>
+                <span class="reward-chip">🌙 弯月印章</span>
+                <span class="reward-chip">🌀 旋风笔触</span>
+              </div>
+
+              <div class="portraits-panel">
+                <span class="portraits-label">18 位虚拟艺术家评审团（持续开放关卡）</span>
+                <div class="portraits-row" aria-label="艺术家评审团头像预览">
+                  <img src="assets/portraits/1.webp" alt="艺术家头像 1" width="64" height="64" loading="lazy" />
+                  <img src="assets/portraits/2.webp" alt="艺术家头像 2" width="64" height="64" loading="lazy" />
+                  <img src="assets/portraits/3.webp" alt="艺术家头像 3" width="64" height="64" loading="lazy" />
+                  <img src="assets/portraits/4.webp" alt="艺术家头像 4" width="64" height="64" loading="lazy" />
+                  <img src="assets/portraits/5.webp" alt="艺术家头像 5" width="64" height="64" loading="lazy" />
+                  <img src="assets/portraits/6.webp" alt="艺术家头像 6" width="64" height="64" loading="lazy" />
+                  <img src="assets/portraits/7.webp" alt="艺术家头像 7" width="64" height="64" loading="lazy" />
+                  <span class="more-badge">+11</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 空中绘画与手势交互 (宽卡) -->
+          <article class="bento-card bento-span-7 reveal-on-scroll">
+            <div class="bento-body">
+              <div class="card-num-row">
+                <span class="card-num">03</span>
+                <span class="card-place">画架 · 空中绘画与手势交互</span>
+              </div>
+              <h3>伸出食指，在空中画一棵圣诞树</h3>
+              <p>
+                摄像头端侧追踪手部 21 个关键点：食指画线、双指擦除、张掌悬停换笔调色，系统按手速智能防抖。竖起大拇指保持 1 秒，倒数三秒与作品合影。同样支持鼠标与触屏。
+              </p>
+              <div class="mini-steps">
+                <span>☝️ 食指追踪画线</span>
+                <span>✌️ 双指轻擦修改</span>
+                <span>👍 竖拇指 3 秒合影</span>
+              </div>
+            </div>
+            <div class="bento-media">
+              <img src="assets/air.jpg" alt="空中画室界面：使用食指手势在摄像头画面前绘制圣诞树与彩带" width="1280" height="720" loading="lazy" />
+            </div>
+          </article>
+
+          <!-- 04 画室点评与画风再创作 (窄卡) -->
+          <article class="bento-card bento-span-5 bento-indigo reveal-on-scroll">
+            <div class="bento-body">
+              <div class="card-num-row">
+                <span class="card-num">04</span>
+                <span class="card-place">画室 · 艺术家点评与再创作</span>
+              </div>
+              <h3>和画家一起改画，原稿永远被保留</h3>
+              <p>
+                邀请已解锁的艺术家看看你的画里藏了哪些色彩与构图小秘密；还能在纸上画室尝试梵高画风转换，拖动对比原稿与风格版，让孩子自己决定留下哪一版。
+              </p>
+              <a href="#style-lab" class="inline-jump">去下方体验画风对比滑块 →</a>
+            </div>
+            <div class="critique-bubble">
+              <img src="assets/vangogh.webp" alt="梵高点评头像" width="52" height="52" loading="lazy" />
+              <p>「我注意到你在画面右上方用了明亮的暖黄，像夜空里突然吹过来的一阵风。要不要试试把笔触拉长一点？」</p>
+            </div>
+          </article>
+
+          <!-- 05 专属虚拟美术馆 (半宽) -->
+          <article class="bento-card bento-span-6 reveal-on-scroll">
+            <div class="bento-body">
+              <div class="card-num-row">
+                <span class="card-num">05</span>
+                <span class="card-place">墙上的画 · 专属虚拟美术馆</span>
+              </div>
+              <h3>办一场属于自己的画展</h3>
+              <p>
+                挑选喜欢的画作挂进柔和木框，和爸爸妈妈一起漫步在自己的立体展厅长廊里。每幅作品都会妥善保存，下次点开旧画，还能添上今天刚想到的那一笔。
+              </p>
+            </div>
+            <div class="bento-media">
+              <img src="assets/show.jpg" alt="虚拟美术馆展厅长廊，墙上挂满儿童画作" width="1280" height="720" loading="lazy" />
+            </div>
+          </article>
+
+          <!-- 06 动态绘本与亲子共读 (半宽) -->
+          <article class="bento-card bento-span-6 reveal-on-scroll">
+            <div class="bento-body">
+              <div class="card-num-row">
+                <span class="card-num">06</span>
+                <span class="card-place">地上的书 · 动态绘本与亲子共读</span>
+              </div>
+              <h3>猫咪巴士从画展里开进了绘本</h3>
+              <p>
+                把生活里的涂鸦收进精装绘本，圈出想让它动起来的角色、加上动作与对白。睡前和家人一起翻到下一页，还能一键导出独立 HTML 绘本文件永久珍藏。
+              </p>
+            </div>
+            <div class="bento-media">
+              <img src="assets/book.jpg" alt="动态绘本翻页视图，展示孩子绘制的猫咪巴士故事" width="1280" height="720" loading="lazy" />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 方向二特色模块：画廊对比滑块（点亮星月夜 + 画风再创作对比） -->
+    <section class="section section-compare reveal-on-scroll" id="style-lab" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">CURATED GALLERY · 线上 0 号展厅</span>
+          <h2 id="compare-title" class="section-title">左右拖动滑块，看见「感受」与「再创作」</h2>
+          <p class="section-desc">
+            在感见，算法从不替代孩子画画。你可以亲手拖动展厅滑块，体验从素描底稿点亮《星月夜》，以及在保留原稿前提下的画风共创预览。
+          </p>
+        </div>
+
+        <div class="compare-shell">
+          <div class="compare-mode-tabs" role="tablist" aria-label="选择对比展示主题">
+            <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" data-compare-mode="starry">
+              ① 点亮《星月夜》：线稿底图 vs 油画原彩
+            </button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-compare-mode="style">
+              ② 画风再创作：孩子原稿 vs 星夜油画笔触
+            </button>
+          </div>
+
+          <div class="compare-frame" id="compareFrame" style="--split: 52%;">
+            <!-- 底层（右侧：变化后的效果） -->
+            <div class="compare-layer compare-after">
+              <img id="compareAfterImg" src="assets/starry-painting.jpg" alt="点亮后的梵高《星月夜》油画原彩" width="1280" height="780" loading="lazy" />
+              <span class="compare-pill pill-right" id="compareRightLabel">点亮后 · 油画原彩</span>
+            </div>
+
+            <!-- 顶层（左侧：原始状态，由 clip-path 控制） -->
+            <div class="compare-layer compare-before" id="compareBeforeLayer">
+              <img id="compareBeforeImg" src="assets/starry-painting.jpg" alt="点亮前的《星月夜》素描线稿状态" class="filter-sketch" width="1280" height="780" loading="lazy" />
+              <span class="compare-pill pill-left" id="compareLeftLabel">点亮前 · 素描底稿</span>
+            </div>
+
+            <!-- 中央视觉分割线与把手 -->
+            <div class="compare-divider" aria-hidden="true">
+              <div class="compare-knob">
+                <span>◀</span><span>▶</span>
+              </div>
+            </div>
+
+            <!-- 原生无障碍滑块覆盖层（支持鼠标、触屏与键盘方向键） -->
+            <input
+              type="range"
+              id="compareRange"
+              class="compare-range"
+              min="4"
+              max="96"
+              value="52"
+              aria-label="左右拖动对比原稿与点亮或风格转换效果"
+            />
+          </div>
+
+          <p class="compare-caption" id="compareCaption">
+            提示：支持鼠标拖动、触屏滑动或键盘 ← / → 方向键细调。在真实应用中，画风预览可随时一键还原，孩子的每一笔原稿都会完整留存。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 美育理念与亲子共读 -->
+    <section class="section section-philosophy reveal-on-scroll" id="philosophy" aria-labelledby="philosophy-title">
+      <div class="container philosophy-grid">
+        <div class="philosophy-copy">
+          <span class="section-kicker">PHILOSOPHY · 把《星月夜》里的风，画进自己的故事</span>
+          <h2 id="philosophy-title" class="section-title">感受美，创造美，留住美</h2>
+
+          <ol class="pillar-list">
+            <li>
+              <span class="pillar-index">一</span>
+              <div>
+                <h3>当选择浩如烟海，让孩子说出为何喜欢</h3>
+                <p>沿着云涡描线，指着画里的弧线说说哪一笔让自己觉得风在打转——审美不是背诵标准答案，而是敢于表达自己的直觉。</p>
+              </div>
+            </li>
+            <li>
+              <span class="pillar-index">二</span>
+              <div>
+                <h3>当创作触手可及，帮孩子逐笔画出灵感</h3>
+                <p>通关后带着星夜笔刷走进画室，抬手一挥就能给猫咪巴士画出窗外的风，让灵感从脑海自然流向指尖。</p>
+              </div>
+            </li>
+            <li>
+              <span class="pillar-index">三</span>
+              <div>
+                <h3>当时光悄然流转，为孩子收藏每幅作品</h3>
+                <p>虚拟画展与动态绘本按时间收录原画，全家一起翻看，孩子还能随时给去年的画添上一笔，接着讲今天的新故事。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <aside class="philosophy-art-card" aria-label="亲子共读引导示例">
+          <img src="assets/talk.png" alt="妈妈与孩子微笑对望的手绘蜡笔插画" class="talk-illustration" width="640" height="440" loading="lazy" />
+          <div class="co-read-card">
+            <span class="co-read-label">和孩子共读绘本时，可以这样问</span>
+            <blockquote>“这阵风会把猫咪巴士吹到哪儿？”</blockquote>
+          </div>
+          <div class="book-cover-preview">
+            <img src="assets/front.jpg" alt="我的绘本集封面预览" width="160" height="190" loading="lazy" />
+            <div>
+              <strong>《我的绘本集》</strong>
+              <p>支持离线导出独立 HTML 绘本，发给爷爷奶奶在手机上也能直接翻阅。</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 黑客松技术架构与隐私安全 -->
+    <section class="section section-tech reveal-on-scroll" id="tech-privacy" aria-labelledby="tech-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">ENGINEERING &amp; SAFETY · 技术与儿童隐私守护</span>
+          <h2 id="tech-title" class="section-title">轻量、端侧、零门槛的家庭友好架构</h2>
+          <p class="section-desc">
+            面向儿童与家庭的 AI 应用，安全与流畅同样重要；默认离线开箱即玩，无需配置密钥。
+          </p>
+        </div>
+
+        <div class="tech-grid">
+          <div class="tech-card">
+            <span class="tech-tag">Computer Vision</span>
+            <h3>端侧 21 关键点手势识别</h3>
+            <p>手势推理完全在浏览器本地完成，支持食指追踪、双指擦除、手速自适应防抖与竖拇指合影触发。</p>
+          </div>
+          <div class="tech-card">
+            <span class="tech-tag">Privacy First</span>
+            <h3>儿童端隐私与权限最小化</h3>
+            <p>仅在点击开启摄像头后申请权限；草稿与送评不含视频画面；保存合影需二次确认；关闭画室即刻停用摄像头。</p>
+          </div>
+          <div class="tech-card">
+            <span class="tech-tag">Offline Ready</span>
+            <h3>零 API 密钥 · 双入口运行</h3>
+            <p>提供单文件离线版与 Node.js 本机服务版，本地存档与 IndexedDB / 文件画廊自动守护孩子作品。</p>
+          </div>
+          <div class="tech-card">
+            <span class="tech-tag">Open Source</span>
+            <h3>MIT 开源 · 可扩展关卡体系</h3>
+            <p>章节、关卡与 18 位艺术家配置完全解耦，欢迎更多教育者与开发者共建新的名画互动关卡。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 结尾号召：BayHack 2026 E10 展位 -->
+    <section class="section section-cta reveal-on-scroll" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-panel">
+          <span class="cta-kicker">BayHack 2026 大湾区黑客松 · 软件赛道 · 教育发展 · 展位 E10</span>
+          <h2 id="cta-title">如果请你来画第七个夜晚，你会画什么？</h2>
+          <p>
+            欢迎来到现场 <strong>E10 展位</strong> 亲手伸出食指画一幅星夜，或在线获取开源代码与完整离线体验包。
+          </p>
+          <div class="cta-buttons">
+            <a class="btn btn-primary btn-lg" href="https://sensesee.site" target="_blank" rel="noopener noreferrer">
+              立即在线体验 · sensesee.site
+            </a>
+            <button type="button" class="btn btn-secondary btn-lg" data-open-dialog="demoDialog">
+              观看 2 分钟路演演示
+            </button>
+            <a class="btn btn-ghost btn-lg" href="https://gitee.com/Adnachiel409/SenseSee" target="_blank" rel="noopener noreferrer">
+              Gitee 参赛仓库
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">感见 SenseSee</strong>
+        <span class="footer-slogan">Feel first, then see. · 感受美，遇见美。</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://sensesee.site" target="_blank" rel="noopener noreferrer">在线体验 (sensesee.site)</a>
+        <a href="https://gitee.com/Adnachiel409/SenseSee" target="_blank" rel="noopener noreferrer">Gitee</a>
+        <a href="https://github.com/exuusiai/Ganjian" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="assets/OFL.txt" target="_blank" rel="noopener noreferrer">字体授权 (OFL)</a>
+        <span>MIT 开源 · BayHack 2026 E10</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 原生 Light-Dismiss 模态框：演示视频与快速体验入口 -->
+  <dialog id="demoDialog" class="demo-dialog" closedby="any" aria-labelledby="demoDialogTitle">
+    <div class="dialog-surface">
+      <div class="dialog-header">
+        <div>
+          <span class="dialog-eyebrow">感见 SenseSee · 产品演示</span>
+          <h2 id="demoDialogTitle">2 分钟完整体验与开源试玩</h2>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="dialog-close" aria-label="关闭弹窗">✕</button>
+        </form>
+      </div>
+
+      <div class="dialog-content">
+        <div class="video-box" id="videoBox">
+          <video id="demoVideo" controls playsinline preload="metadata" poster="assets/og-cover.jpg">
+            <source src="assets/demo.mp4" type="video/mp4" />
+            您的浏览器暂不支持内嵌视频播放。
+          </video>
+          <div class="video-fallback" id="videoFallback" hidden>
+            <img src="assets/og-cover.jpg" alt="感见 SenseSee 封面" width="960" height="540" />
+            <div class="video-fallback-note">
+              <p>视频加载受限时，可前往开源仓库观看演示或直接进入下方在线体验。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dialog-quick-links">
+          <a class="quick-link-card" href="https://sensesee.site" target="_blank" rel="noopener noreferrer">
+            <strong>在线体验 · 小小美术馆</strong>
+            <span>前往 sensesee.site 进入完整主场景、星月夜与画展</span>
+          </a>
+          <a class="quick-link-card" href="demo/air-studio.html" target="_blank" rel="noopener noreferrer">
+            <strong>在线体验 · 空中画室</strong>
+            <span>HTTPS 环境下直接开启摄像头手势画画</span>
+          </a>
+          <a class="quick-link-card" href="https://gitee.com/Adnachiel409/SenseSee" target="_blank" rel="noopener noreferrer">
+            <strong>Gitee 参赛仓库</strong>
+            <span>获取完整源码、离线 Demo 与搭建说明</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
