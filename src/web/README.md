@@ -1,6 +1,6 @@
-# 画里见 · 应用与关卡
+# 感见 SenseSee · 应用与关卡
 
-先在仓库根目录执行 `npm ci` 和 `npm run build`。
+本目录是感见 SenseSee（开发名：小小美术馆）的前端源码。仓库根目录的 [index.html](../../index.html) 与 [deploy/sensesee-web/](../../deploy/sensesee-web/) 分别提供参赛终版单文件演示与在线静态部署版；如需从源码构建开发版，先在仓库根目录执行 `npm ci` 和 `npm run build`。
 
 双击 `dist/小小美术馆-Demo.html` 使用离线版，或双击[启动小小美术馆.command](../../启动小小美术馆.command)打开[本机版](http://127.0.0.1:18758/index.html)。推荐使用 Node.js 24 运行整个项目。两个入口的浏览器存档相互独立。演示时请沿用同一个入口、浏览器和用户配置。
 

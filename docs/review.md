@@ -8,8 +8,9 @@
 
 | 操作 | 命令 | 应看到的结果 |
 | --- | --- | --- |
+| 终版离线演示 | 直接打开根目录 `index.html` | 无需构建或启动服务器，直接在桌面 Chrome / Edge 横屏体验终版「感见 SenseSee」 |
 | 本机演示 | `npm start` | 终端输出首页地址。[健康检查](http://127.0.0.1:18758/api/health)显示本地服务状态 |
-| 离线演示 | 打开 `dist/小小美术馆-Demo.html` | 不启动服务器即可进入卧室 |
+| 开发版离线演示 | 打开 `dist/小小美术馆-Demo.html` | 不启动服务器即可进入卧室 |
 | 检查构建 | `npm run doctor` | 当前源码与打包内容匹配 |
 | 单元和契约检查 | `npm test` | 关卡、交互、评审和接口检查均可查看结果 |
 | 浏览器验收 | `npm run verify` | 按当前验收器输出核对结果和证据 |
@@ -29,14 +30,16 @@
 
 ## 代码位置对照
 
-| 开发工作区 | 仓库目录 |
+| 仓库内容 | 仓库目录 / 文件 |
 | --- | --- |
-| 艺术家 Agent 里的关卡衔接 | [src/web](../src/web/) |
-| 艺术家 Agent 的本机接口与评审 | [src/server](../src/server/) |
-| 组件接入 | [src/web/integrations](../src/web/integrations/) |
-| 组件代码测试中实际接入的三个版本 | [components](../components/) |
-| 架构参考 | [tests/contracts](../tests/contracts/) |
-| 验证工具 | [tests/verify](../tests/verify/) |
+| 参赛终版交付物 | [终版单文件演示](../index.html) · [七页路演 PDF](../deck.pdf) |
+| 静态部署版与公开宣传页 | [deploy](../deploy/README.md)（`sensesee-web/` 与 `showcase/`） |
+| 主应用页面、卧室与关卡衔接 | [src/web](../src/web/) |
+| 本机接口、评审与聊天联调 | [src/server](../src/server/) |
+| 组件接入层 | [src/web/integrations](../src/web/integrations/) |
+| 三个独立工作区组件源码 | [components](../components/) |
+| 契约与扩展测试 | [tests/contracts](../tests/contracts/) |
+| 浏览器自动化验收与基准工具 | [tests/verify](../tests/verify/) |
 
 ## 复核边界
 

@@ -1,10 +1,10 @@
 # 维护两个公开仓库
 
-[GitHub](https://github.com/exuusiai/Ganjian) 和 [Gitee](https://gitee.com/Adnachiel409/SenseSee) 的默认分支均使用 `main`。评审核对版本时，保留完整提交号。两个平台独立提交同一份文件会产生不同的提交号，请先在一处提交，再同步这一次提交。
+[GitHub](https://github.com/exuusiai/SenseSee) 和 [Gitee](https://gitee.com/Adnachiel409/SenseSee) 的默认分支均使用 `main`。评审核对版本时，保留完整提交号。两个平台独立提交同一份文件会产生不同的提交号，请先在一处提交，再同步这一次提交。
 
 ## 发布前
 
-1. 用 `git status --short` 和 `git diff` 确认这次的改动。保留根目录的 `README.md`、`LICENSE`、`cover.png`、`.env.example`，涉及外部素材时更新[来源清单](../THIRD_PARTY_NOTICES.md)。
+1. 用 `git status --short` 和 `git diff` 确认这次的改动。保留根目录的 `README.md`、`LICENSE`、`cover.png`、`.env.example`、`.gitleaksignore` 以及终版交付物 `index.html`、`deck.pdf`，涉及外部素材或 `deploy/` 静态部署产物时同步更新[来源清单](../THIRD_PARTY_NOTICES.md)。
 2. 按[验收说明](review.md)执行 `npm ci`、`npm run build`、`npm run verify`。验收产物只留在本机。
 3. 用 `git add` 指定本次准备提交的文件。运行 `git diff --cached --stat` 和 `npm run check:release -- --staged` 检查将要发布的内容，另做密钥扫描。不要上传真实配置、儿童存档、依赖目录、录屏或本地调试记录。
 4. 提交后运行 `npm run check:release`。脚本从 Git 中读取最终内容，能发现文件只存在于本地却没有提交、README 链接失效、封面超限等问题。
@@ -25,4 +25,4 @@ npm run check:public
 
 ## 赛前留档
 
-按 [BayHack 提交指南](https://bayhack.cn/guide/#submission) 填写 Gitee 仓库主页，核对平台记录的 Git 版本。提交时另行核对公开演示视频及封面。路演文件定稿后，将 `deck.pdf` 放在默认分支的仓库根目录，同步到两端，在赛事平台确认已归档并下载核对。保留回执与视频地址，不要把私人回执放入公开仓库。
+按 [BayHack 提交指南](https://bayhack.cn/guide/#submission) 填写 Gitee 仓库主页，核对平台记录的 Git 版本。提交时另行核对公开演示视频及封面。路演文件 `deck.pdf` 与终版单文件 `index.html` 已保存在默认分支根目录，更新后请同步到两端，并在赛事平台确认归档与下载核对。保留回执与视频地址，不要把私人回执放入公开仓库。

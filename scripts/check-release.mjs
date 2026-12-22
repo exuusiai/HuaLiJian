@@ -13,7 +13,7 @@ const read = file => git('show', (staged ? ':' : 'HEAD:') + file)
 const text = file => read(file).toString('utf8')
 const files = new Set((staged ? git('ls-files', '-z') : git('ls-tree', '-rz', '--name-only', 'HEAD'))
   .toString('utf8').split('\0').filter(Boolean))
-const repos = ['https://github.com/exuusiai/Ganjian', 'https://gitee.com/Adnachiel409/SenseSee']
+const repos = ['https://github.com/exuusiai/SenseSee', 'https://gitee.com/Adnachiel409/SenseSee']
 
 for (const file of ['LICENSE', 'README.md', 'cover.png', '.env.example', 'package-lock.json',
   'src/web/index.html', 'src/server/chat-server.mjs', 'components/build.mjs', 'tests/verify/verify.mjs']) {

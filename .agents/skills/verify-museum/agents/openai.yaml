@@ -1,4 +1,4 @@
 interface:
-  display_name: "画里见验收"
+  display_name: "感见 SenseSee 验收"
   short_description: "沿实际操作检查画室、绘本和关卡写入、重开与性能，留可复查的证据"
   default_prompt: "用 $verify-museum 验证这次改动，更新功能地图并列出证据。"

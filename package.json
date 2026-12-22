@@ -1,7 +1,7 @@
 {
   "name": "hualijian",
   "private": true,
-  "description": "画里见 · 互动美育画室",
+  "description": "感见 SenseSee · 面向儿童及家庭的互动美育应用",
   "engines": {
     "node": ">=24"
   },
@@ -24,7 +24,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/exuusiai/Ganjian.git"
+    "url": "git+https://github.com/exuusiai/SenseSee.git"
   },
-  "homepage": "https://github.com/exuusiai/Ganjian#readme"
+  "homepage": "https://github.com/exuusiai/SenseSee#readme"
 }

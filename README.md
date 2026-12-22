@@ -4,11 +4,11 @@
 
 **BayHack 2026 大湾区黑客松 · 软件赛道 · 教育发展 · E10**
 
-**参赛终版**　[单文件演示](index.html) · [两分钟路演 PDF](deck.pdf)
+**参赛终版**　[在线体验 (sensesee.site)](https://sensesee.site) · [单文件演示](index.html) · [两分钟路演 PDF](deck.pdf) · [公开宣传页](deploy/showcase/index.html)
 
-下载仓库根目录的 `index.html`，使用桌面版 Chrome 或 Edge 横屏打开即可体验。下方源码构建说明适用于开发版。
+下载仓库根目录的 `index.html`，使用桌面版 Chrome 或 Edge 横屏打开即可离线体验；也可直接访问 `https://sensesee.site` 在线体验（对应静态部署目录 `deploy/sensesee-web/`）。下方源码构建说明适用于开发版。
 
-[Gitee 参赛仓库](https://gitee.com/Adnachiel409/SenseSee) · [GitHub 镜像](https://github.com/exuusiai/Ganjian) · [快速验收](docs/review.md) · [功能地图](.agents/skills/verify-museum/references/features/README.md) · [代码来源与第三方许可](THIRD_PARTY_NOTICES.md) · [MIT](LICENSE)
+[GitHub 仓库](https://github.com/exuusiai/SenseSee) · [Gitee 参赛仓库](https://gitee.com/Adnachiel409/SenseSee) · [快速验收](docs/review.md) · [功能地图](.agents/skills/verify-museum/references/features/README.md) · [代码来源与第三方许可](THIRD_PARTY_NOTICES.md) · [MIT](LICENSE)
 
 > 「AI，你能帮我画几幅不同的夜晚吗？」
 
@@ -39,14 +39,14 @@
 
 目前开放梵高《星月夜》一关。评审团展示 18 位艺术家的头像，通关后可邀请梵高。部分艺术家讲述、作品点评和画风转换采用预设文案、本地规则与画布效果。手势识别在设备上运行，默认体验无需在线模型或 API 密钥。
 
-开头的六个夜晚来自项目演示，应用从卧室开始。界面和启动文件沿用开发名「小小美术馆」。
+开头的六个夜晚来自项目演示与宣传页，应用从卧室开始。终版单文件 `index.html` 与在线部署版 `deploy/sensesee-web/` 已统一使用「感见 SenseSee」标题；开发源码构建产物（`dist/小小美术馆-Demo.html`）与启动脚本（`启动小小美术馆.command`）沿用开发名「小小美术馆」。
 
 ## 快速运行
 
-使用 **Node.js 24、npm 11** 和横屏桌面浏览器。开发验证使用 Node.js 24.21.0 和 npm 11.19.0。下面的命令从 Gitee 克隆项目，需要先安装 Git。已经下载源码的读者，在包含 `package.json` 的根目录从 `npm ci` 开始。
+使用 **Node.js 24、npm 11** 和横屏桌面浏览器。开发验证使用 Node.js 24.21.0 和 npm 11.19.0。下面的命令从 GitHub 克隆项目（也可替换为 Gitee 镜像 `https://gitee.com/Adnachiel409/SenseSee.git`），需要先安装 Git。已经下载源码的读者，在包含 `package.json` 的根目录从 `npm ci` 开始。
 
 ```sh
-git clone https://gitee.com/Adnachiel409/SenseSee.git
+git clone https://github.com/exuusiai/SenseSee.git
 cd SenseSee
 npm ci
 npm run build
@@ -61,11 +61,12 @@ npm start
 
 | 内容 | 入口 |
 | --- | --- |
+| 参赛交付物与静态部署 | [终版单文件演示](index.html) · [七页路演 PDF](deck.pdf) · [部署说明](deploy/README.md) · [Web 在线版](deploy/sensesee-web/) · [公开宣传页](deploy/showcase/) |
 | 卧室、页面跳转、关卡和进度 | [应用说明](src/web/README.md) · [路由](src/web/app.js) · [关卡名册](src/web/catalog.js) · [《星月夜》](src/web/starry/) |
 | 空中画室、我的绘本、漫游画廊 | [三个组件的源码和构建方式](components/README.md) · [接入主应用](src/web/integrations/) |
-| 评审、聊天和作品读写 | [本机服务](src/server/) · [应用 API](src/server/museum-api.mjs) · [聊天接口](src/server/聊天接入.md) |
+| 评审、聊天和作品读写 | [本机服务](src/server/README.md) · [应用 API](src/server/museum-api.mjs) · [聊天接口](src/server/聊天接入.md) |
 | 回执、接口和体验检查 | [契约测试](tests/contracts/) · [浏览器验证](tests/verify/) · [组件测试](components/tests/) · [跨页验收](.agents/skills/verify-museum/references/features/multi-surface-journeys.md) |
-| 离线打包 | [组件打包](components/build.mjs) · [应用打包](src/web/pack.mjs) · [依赖锁](package-lock.json) |
+| 离线打包与发布校验 | [组件打包](components/build.mjs) · [应用打包](src/web/pack.mjs) · [发布检查](scripts/check-release.mjs) · [依赖锁](package-lock.json) |
 
 ## 数据与可选服务
 
