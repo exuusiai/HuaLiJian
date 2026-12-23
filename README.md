@@ -87,6 +87,10 @@ node --env-file=.env src/server/chat-server.mjs --live
 
 在 Git 仓库里执行 `npm run check:release` 可核对提交内容。发布后用 `npm run check:public` 匿名检查两端的默认分支与提交号。详见[仓库维护](docs/publishing.md)。
 
+## 项目贡献者
+
+[@exuusiai](https://github.com/exuusiai) · [@1842690025-hue](https://github.com/1842690025-hue)
+
 ## 许可
 
 团队创作的代码和随项目发布的原创素材使用 [MIT 许可证](LICENSE)。第三方字体、运行库、手势模型和作品图像保留各自的权利与声明，详见[来源清单](THIRD_PARTY_NOTICES.md)。
