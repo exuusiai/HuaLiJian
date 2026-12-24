@@ -89,7 +89,7 @@ node --env-file=.env src/server/chat-server.mjs --live
 
 ## 项目贡献者
 
-[@exuusiai](https://github.com/exuusiai) · [@1842690025-hue](https://github.com/1842690025-hue)
+[@exuusiai](https://github.com/exuusiai) · [@1842690025-hue](https://github.com/1842690025-hue) · [@xushiliu16-art](https://github.com/xushiliu16-art)
 
 ## 许可
 
